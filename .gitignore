@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 2026_2027_VTYS_Proje.pdf
 ~$*
+tools/er_diyagrami.py
+tools/rapor_olustur.py
+docs/ataturk_uni_logo.png
+docs/ekran_goruntuleri/
