@@ -7,7 +7,7 @@ Veritabanı: Microsoft SQL Server 2022 Express
 Arayüz: Python (PySide6)
 
 ## Dosyalar
-- `docs/Proje_Raporu.pdf` (ve `.docx`): proje raporu
+- `docs/Proje_Raporu.pdf`: proje raporu
 - `docs/ER_Diyagrami.png` (ve `.pdf`): ER diyagramı
 - `sql/01_veritabani_ve_tablolar.sql`: veritabanı ve tablo oluşturma
 - `sql/02_triggerlar.sql`: trigger'lar
