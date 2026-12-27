@@ -6,6 +6,20 @@ Sefer Mavi - 240710095
 Veritabanı: Microsoft SQL Server 2022 Express
 Arayüz: Python (PySide6)
 
+![Gösterge paneli](docs/gorseller/gosterge_paneli.png)
+
+## ER Diyagramı
+![ER diyagramı](docs/ER_Diyagrami.png)
+
+## Arayüz
+| Öğrenciler | Odalar ve yataklar |
+|---|---|
+| ![Öğrenciler](docs/gorseller/ogrenciler.png) | ![Odalar ve yataklar](docs/gorseller/odalar.png) |
+
+| Ücret ve ödemeler | Raporlar (SQL sorguları) |
+|---|---|
+| ![Ücret ve ödemeler](docs/gorseller/odemeler.png) | ![Raporlar](docs/gorseller/raporlar.png) |
+
 ## Dosyalar
 - `docs/Proje_Raporu.pdf`: proje raporu
 - `docs/ER_Diyagrami.png` (ve `.pdf`): ER diyagramı
