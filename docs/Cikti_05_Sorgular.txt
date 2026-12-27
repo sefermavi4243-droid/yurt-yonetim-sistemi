@@ -1,0 +1,243 @@
+===== 05_sorgular.sql =====
+Changed database context to 'YurtYonetimDB'.
+   OgrenciID | AdSoyad       | UniversiteAdi                            | Bolum                            | Konum   | OdaTipi      | BaslangicTarihi
+   ----------+---------------+------------------------------------------+----------------------------------+---------+--------------+----------------
+   1         | Ahmet YILMAZ  | Sakarya Üniversitesi                     | Bilgisayar Mühendisliği          | A-101/A | İki Kişilik  | 2026-09-10     
+   3         | Mustafa DEMİR | Sakarya Uygulamalı Bilimler Üniversitesi | İnşaat Mühendisliği              | A-102/A | İki Kişilik  | 2026-09-11     
+   5         | Hüseyin ŞAHİN | Sakarya Üniversitesi                     | Tıp                              | A-103/A | Üç Kişilik   | 2026-09-12     
+   6         | Emre YILDIZ   | Düzce Üniversitesi                       | İşletme                          | A-103/B | Üç Kişilik   | 2026-09-12     
+   7         | Burak AYDIN   | Sakarya Üniversitesi                     | Elektrik-Elektronik Mühendisliği | A-103/C | Üç Kişilik   | 2026-09-13     
+   8         | Can ÖZTÜRK    | Bilecik Şeyh Edebali Üniversitesi        | Psikoloji                        | A-104/A | Dört Kişilik | 2026-09-13     
+   9         | Murat ARSLAN  | Sakarya Uygulamalı Bilimler Üniversitesi | Bilgisayar Mühendisliği          | A-104/B | Dört Kişilik | 2026-09-14     
+   11        | Kerem KILIÇ   | İstanbul Teknik Üniversitesi             | Bilgisayar Mühendisliği          | A-201/A | Tek Kişilik  | 2026-09-15     
+   12        | Yusuf ASLAN   | Sakarya Üniversitesi                     | İşletme                          | A-202/A | İki Kişilik  | 2026-09-15     
+   13        | Eren KOÇ      | Kocaeli Üniversitesi                     | Endüstri Mühendisliği            | A-202/B | İki Kişilik  | 2026-09-16     
+   14        | Furkan KURT   | Sakarya Üniversitesi                     | Hukuk                            | A-203/A | Üç Kişilik   | 2026-09-16     
+   15        | Berk ÖZDEMİR  | Anadolu Üniversitesi                     | Psikoloji                        | A-203/B | Üç Kişilik   | 2026-09-17     
+   16        | Serkan POLAT  | Sakarya Üniversitesi                     | İnşaat Mühendisliği              | A-204/A | Dört Kişilik | 2026-09-17     
+   4         | Ali ÇELİK     | Kocaeli Üniversitesi                     | Hukuk                            | A-204/B | Dört Kişilik | 2026-12-28     
+   17        | Onur ERDOĞAN  | Bursa Teknik Üniversitesi                | Elektrik-Elektronik Mühendisliği | A-301/A | İki Kişilik  | 2026-09-18     
+   2         | Mehmet KAYA   | Sakarya Üniversitesi                     | Endüstri Mühendisliği            | A-301/B | İki Kişilik  | 2026-12-28     
+   18        | Batuhan GÜNEŞ | Sakarya Uygulamalı Bilimler Üniversitesi | Bilgisayar Mühendisliği          | A-302/A | Üç Kişilik   | 2026-10-01     
+   21        | Ayşe KARA     | Sakarya Üniversitesi                     | Tıp                              | B-101/A | İki Kişilik  | 2026-09-10     
+   23        | Elif ÇETİN    | Sakarya Uygulamalı Bilimler Üniversitesi | Bilgisayar Mühendisliği          | B-102/A | İki Kişilik  | 2026-09-11     
+   24        | Fatma YALÇIN  | Kocaeli Üniversitesi                     | Hukuk                            | B-103/A | Üç Kişilik   | 2026-09-11     
+   26        | Esra ACAR     | Düzce Üniversitesi                       | İşletme                          | B-103/C | Üç Kişilik   | 2026-09-12     
+   27        | Büşra ÜNAL    | Sakarya Üniversitesi                     | Endüstri Mühendisliği            | B-104/A | Dört Kişilik | 2026-09-13     
+   28        | Selin KORKMAZ | Bilecik Şeyh Edebali Üniversitesi        | Matematik                        | B-104/B | Dört Kişilik | 2026-09-13     
+   29        | Ceren ÖZKAN   | Sakarya Uygulamalı Bilimler Üniversitesi | Elektrik-Elektronik Mühendisliği | B-201/A | Tek Kişilik  | 2026-09-14     
+   30        | Ece AKTAŞ     | Sakarya Üniversitesi                     | Hemşirelik                       | B-202/A | İki Kişilik  | 2026-09-14     
+   31        | Derya UÇAR    | İstanbul Teknik Üniversitesi             | İnşaat Mühendisliği              | B-202/B | İki Kişilik  | 2026-09-15     
+   32        | Gizem KAPLAN  | Sakarya Üniversitesi                     | Tıp                              | B-203/A | Üç Kişilik   | 2026-09-15     
+   33        | Damla BOZKURT | Kocaeli Üniversitesi                     | Psikoloji                        | B-204/A | Dört Kişilik | 2026-10-01     
+   34        | İrem AVCI     | Sakarya Üniversitesi                     | İşletme                          | B-204/B | Dört Kişilik | 2026-10-01     
+   22        | Zeynep ŞİMŞEK | Sakarya Üniversitesi                     | Hemşirelik                       | B-301/A | İki Kişilik  | 2026-12-28     
+   35        | Sena TURAN    | Anadolu Üniversitesi                     | Bilgisayar Mühendisliği          | C-101/A | Tek Kişilik  | 2026-10-02     
+   36        | Melis IŞIK    | Sakarya Üniversitesi                     | Hukuk                            | C-102/A | Tek Kişilik  | 2026-10-02     
+   37        | Nehir SARI    | Bursa Teknik Üniversitesi                | Matematik                        | C-201/A | İki Kişilik  | 2026-10-03     
+   38        | Defne DUMAN   | Sakarya Uygulamalı Bilimler Üniversitesi | Hemşirelik                       | C-202/A | Dört Kişilik | 2026-10-03     
+   (34 satır)
+
+   BlokAdi | OdaNo | Kat | TipAdi       | Kapasite | OdaDurumu | KalanOgrenci | BosYer | ArizaliYatak
+   --------+-------+-----+--------------+----------+-----------+--------------+--------+-------------
+   A       | 101   | 1   | İki Kişilik  | 2        | Aktif     | 1            | 1      | 0           
+   A       | 102   | 1   | İki Kişilik  | 2        | Aktif     | 1            | 1      | 0           
+   A       | 103   | 1   | Üç Kişilik   | 3        | Aktif     | 3            | 0      | 0           
+   A       | 104   | 1   | Dört Kişilik | 4        | Aktif     | 2            | 2      | 0           
+   A       | 201   | 2   | Tek Kişilik  | 1        | Aktif     | 1            | 0      | 0           
+   A       | 202   | 2   | İki Kişilik  | 2        | Aktif     | 2            | 0      | 0           
+   A       | 203   | 2   | Üç Kişilik   | 3        | Aktif     | 2            | 1      | 0           
+   A       | 204   | 2   | Dört Kişilik | 4        | Aktif     | 2            | 2      | 0           
+   A       | 301   | 3   | İki Kişilik  | 2        | Aktif     | 2            | 0      | 0           
+   A       | 302   | 3   | Üç Kişilik   | 3        | Aktif     | 1            | 1      | 1           
+   B       | 101   | 1   | İki Kişilik  | 2        | Aktif     | 1            | 1      | 0           
+   B       | 102   | 1   | İki Kişilik  | 2        | Aktif     | 1            | 1      | 0           
+   B       | 103   | 1   | Üç Kişilik   | 3        | Aktif     | 2            | 1      | 0           
+   B       | 104   | 1   | Dört Kişilik | 4        | Aktif     | 2            | 2      | 0           
+   B       | 201   | 2   | Tek Kişilik  | 1        | Aktif     | 1            | 0      | 0           
+   B       | 202   | 2   | İki Kişilik  | 2        | Aktif     | 2            | 0      | 0           
+   B       | 203   | 2   | Üç Kişilik   | 3        | Aktif     | 1            | 2      | 0           
+   B       | 204   | 2   | Dört Kişilik | 4        | Aktif     | 2            | 2      | 0           
+   B       | 301   | 3   | İki Kişilik  | 2        | Aktif     | 1            | 1      | 0           
+   B       | 302   | 3   | Üç Kişilik   | 3        | Aktif     | 0            | 3      | 0           
+   C       | 101   | 1   | Tek Kişilik  | 1        | Aktif     | 1            | 0      | 0           
+   C       | 102   | 1   | Tek Kişilik  | 1        | Aktif     | 1            | 0      | 0           
+   C       | 201   | 2   | İki Kişilik  | 2        | Aktif     | 1            | 1      | 0           
+   C       | 202   | 2   | Dört Kişilik | 4        | Aktif     | 1            | 3      | 0           
+   C       | 301   | 3   | Üç Kişilik   | 3        | Bakımda   | 0            | 0      | 3           
+   (25 satır)
+
+   BlokAdi | Cinsiyet | ToplamYatak | DoluYatak | DolulukYuzde
+   --------+----------+-------------+-----------+-------------
+   A       | Erkek    | 26          | 17        | 65.4        
+   (1 satır)
+
+   OgrenciID | AdSoyad       | VeliTelefon | TahakkukSayisi | ToplamTahakkuk | ToplamOdenen | KalanBorc
+   ----------+---------------+-------------+----------------+----------------+--------------+----------
+   16        | Serkan POLAT  | 05401000016 | 4              | 20000.00       | 0.00         | 20000.00 
+   34        | İrem AVCI     | 05402000014 | 3              | 15000.00       | 0.00         | 15000.00 
+   17        | Onur ERDOĞAN  | 05401000017 | 4              | 30000.00       | 19000.00     | 11000.00 
+   35        | Sena TURAN    | 05402000015 | 3              | 28500.00       | 19000.00     | 9500.00  
+   36        | Melis IŞIK    | 05402000016 | 3              | 28500.00       | 19000.00     | 9500.00  
+   15        | Berk ÖZDEMİR  | 05401000015 | 4              | 24000.00       | 15000.00     | 9000.00  
+   32        | Gizem KAPLAN  | 05402000012 | 4              | 24000.00       | 15000.00     | 9000.00  
+   37        | Nehir SARI    | 05402000017 | 3              | 22500.00       | 15000.00     | 7500.00  
+   33        | Damla BOZKURT | 05402000013 | 3              | 15000.00       | 8000.00      | 7000.00  
+   18        | Batuhan GÜNEŞ | 05401000018 | 3              | 18000.00       | 12000.00     | 6000.00  
+   31        | Derya UÇAR    | 05402000011 | 4              | 30000.00       | 25000.00     | 5000.00  
+   13        | Eren KOÇ      | 05401000013 | 4              | 30000.00       | 25000.00     | 5000.00  
+   38        | Defne DUMAN   | 05402000018 | 3              | 15000.00       | 10000.00     | 5000.00  
+   14        | Furkan KURT   | 05401000014 | 4              | 24000.00       | 20500.00     | 3500.00  
+   (14 satır)
+
+   Donem   | OdemeAdedi | ToplamTahsilat | OrtalamaOdeme | EnDusukOdeme | EnYuksekOdeme | IlkOdeme            | SonOdeme           
+   --------+------------+----------------+---------------+--------------+---------------+---------------------+--------------------
+   2026-09 | 28         | 188000.00      | 6714.29       | 5000.00      | 9500.00       | 2026-09-01 11:03:00 | 2026-09-09 13:02:00
+   2026-10 | 34         | 230500.00      | 6779.41       | 5000.00      | 9500.00       | 2026-10-01 11:03:00 | 2026-10-09 14:05:00
+   2026-11 | 35         | 219000.00      | 6257.14       | 1000.00      | 9500.00       | 2026-11-01 11:03:00 | 2026-11-25 14:30:00
+   2026-12 | 25         | 155000.00      | 6200.00       | 2500.00      | 9500.00       | 2026-12-01 11:03:00 | 2026-12-09 13:02:00
+   (4 satır)
+
+   OgrenciID | AdSoyad       | ToplamOdeme
+   ----------+---------------+------------
+   11        | Kerem KILIÇ   | 38000.00   
+   29        | Ceren ÖZKAN   | 38000.00   
+   30        | Ece AKTAŞ     | 30000.00   
+   12        | Yusuf ASLAN   | 30000.00   
+   1         | Ahmet YILMAZ  | 30000.00   
+   2         | Mehmet KAYA   | 30000.00   
+   3         | Mustafa DEMİR | 30000.00   
+   4         | Ali ÇELİK     | 30000.00   
+   21        | Ayşe KARA     | 30000.00   
+   22        | Zeynep ŞİMŞEK | 30000.00   
+   23        | Elif ÇETİN    | 30000.00   
+   13        | Eren KOÇ      | 25000.00   
+   31        | Derya UÇAR    | 25000.00   
+   24        | Fatma YALÇIN  | 24000.00   
+   25        | Merve TEKİN   | 24000.00   
+   26        | Esra ACAR     | 24000.00   
+   5         | Hüseyin ŞAHİN | 24000.00   
+   6         | Emre YILDIZ   | 24000.00   
+   7         | Burak AYDIN   | 24000.00   
+   (19 satır)
+
+   OgrenciID | AdSoyad     | Cinsiyet | UniversiteAdi        | KayitTarihi | BeklemeGun
+   ----------+-------------+----------+----------------------+-------------+-----------
+   19        | Arda AKSOY  | Erkek    | Sakarya Üniversitesi | 2026-12-15  | 13        
+   39        | Buse COŞKUN | Kız      | Sakarya Üniversitesi | 2026-12-16  | 12        
+   20        | Kaan BULUT  | Erkek    | Düzce Üniversitesi   | 2026-12-18  | 10        
+   40        | Aslı ERTÜRK | Kız      | Kocaeli Üniversitesi | 2026-12-19  | 9         
+   (4 satır)
+
+   BlokAdi | OdaNo | Kat | YatakNo | YatakID | TipAdi       | AylikUcret
+   --------+-------+-----+---------+---------+--------------+-----------
+   B       | 104   | 1   | C       | 29      | Dört Kişilik | 5000.00   
+   B       | 104   | 1   | D       | 30      | Dört Kişilik | 5000.00   
+   B       | 204   | 2   | C       | 19      | Dört Kişilik | 5000.00   
+   B       | 204   | 2   | D       | 20      | Dört Kişilik | 5000.00   
+   C       | 202   | 2   | B       | 5       | Dört Kişilik | 5000.00   
+   C       | 202   | 2   | C       | 6       | Dört Kişilik | 5000.00   
+   C       | 202   | 2   | D       | 7       | Dört Kişilik | 5000.00   
+   B       | 103   | 1   | B       | 32      | Üç Kişilik   | 6000.00   
+   B       | 203   | 2   | B       | 22      | Üç Kişilik   | 6000.00   
+   B       | 203   | 2   | C       | 23      | Üç Kişilik   | 6000.00   
+   B       | 302   | 3   | A       | 12      | Üç Kişilik   | 6000.00   
+   B       | 302   | 3   | B       | 13      | Üç Kişilik   | 6000.00   
+   B       | 302   | 3   | C       | 14      | Üç Kişilik   | 6000.00   
+   B       | 101   | 1   | B       | 37      | İki Kişilik  | 7500.00   
+   B       | 102   | 1   | B       | 35      | İki Kişilik  | 7500.00   
+   B       | 301   | 3   | B       | 16      | İki Kişilik  | 7500.00   
+   C       | 201   | 2   | B       | 9       | İki Kişilik  | 7500.00   
+   (17 satır)
+
+   OgrenciID | AdSoyad       | Telefon     | CikisZamani         | Kapi           | IzinDurumu
+   ----------+---------------+-------------+---------------------+----------------+-----------
+   24        | Fatma YALÇIN  | 05302000004 | 2026-12-23 09:10:00 | Ana Kapı       | İzinsiz   
+   27        | Büşra ÜNAL    | 05302000007 | 2026-12-25 17:45:00 | Otopark Kapısı | İzinsiz   
+   4         | Ali ÇELİK     | 05301000004 | 2026-12-25 21:04:00 | Ana Kapı       | İzinsiz   
+   8         | Can ÖZTÜRK    | 05301000008 | 2026-12-25 21:08:00 | Ana Kapı       | İzinsiz   
+   12        | Yusuf ASLAN   | 05301000012 | 2026-12-25 21:12:00 | Ana Kapı       | İzinsiz   
+   16        | Serkan POLAT  | 05301000016 | 2026-12-25 21:16:00 | Ana Kapı       | İzinsiz   
+   28        | Selin KORKMAZ | 05302000008 | 2026-12-25 21:28:00 | Ana Kapı       | İzinsiz   
+   32        | Gizem KAPLAN  | 05302000012 | 2026-12-25 21:32:00 | Ana Kapı       | İzinsiz   
+   36        | Melis IŞIK    | 05302000016 | 2026-12-25 21:36:00 | Ana Kapı       | İzinsiz   
+   (9 satır)
+
+   Personel       | UnvanAdi            | ToplamGorev | Tamamlanan | Geciken | OrtTamamlanmaGun
+   ---------------+---------------------+-------------+------------+---------+-----------------
+   Tuncay KARACA  | Muhasebe Sorumlusu  | 2           | 1          | 1       | 5.0             
+   İsmail USTA    | Teknik Personel     | 2           | 1          | 1       | 2.0             
+   Hatice GÜL     | Temizlik Personeli  | 2           | 1          | 0       | 1.0             
+   Volkan DEMİRCİ | Teknik Personel     | 2           | 0          | 0       | NULL            
+   Nuray SEVİNÇ   | Temizlik Personeli  | 1           | 1          | 0       | 2.0             
+   Kadir AŞÇI     | Yemekhane Personeli | 1           | 1          | 0       | 5.0             
+   Gökhan ER      | Güvenlik Görevlisi  | 1           | 1          | 0       | 9.0             
+   Recep TAŞ      | Güvenlik Görevlisi  | 1           | 0          | 0       | NULL            
+   Sevgi ALTUN    | Müdür Yardımcısı    | 1           | 0          | 0       | NULL            
+   (9 satır)
+
+   AdSoyad      | TalepSayisi | ToplamIzinGun | SonTalep           
+   -------------+-------------+---------------+--------------------
+   Ahmet YILMAZ | 2           | 5             | 2026-10-20 11:20:00
+   Ayşe KARA    | 2           | 2             | 2026-12-22 10:10:00
+   (2 satır)
+
+   UniversiteAdi                            | Sehir     | OgrenciSayisi | YasOrtalamasi | MinSinif | MaxSinif
+   -----------------------------------------+-----------+---------------+---------------+----------+---------
+   Sakarya Üniversitesi                     | Sakarya   | 16            | 21.5          | 0        | 4       
+   Sakarya Uygulamalı Bilimler Üniversitesi | Sakarya   | 6             | 20.6          | 1        | 2       
+   Kocaeli Üniversitesi                     | Kocaeli   | 5             | 21.3          | 0        | 3       
+   Düzce Üniversitesi                       | Düzce     | 3             | 20.2          | 0        | 1       
+   Anadolu Üniversitesi                     | Eskişehir | 2             | 20.7          | 1        | 1       
+   Bilecik Şeyh Edebali Üniversitesi        | Bilecik   | 2             | 22.5          | 3        | 3       
+   Bursa Teknik Üniversitesi                | Bursa     | 2             | 20.7          | 1        | 2       
+   İstanbul Teknik Üniversitesi             | İstanbul  | 2             | 22.0          | 2        | 3       
+   (8 satır)
+
+   DegisiklikTarihi    | Ogrenci       | EskiKonum | YeniKonum | Gerekce                          | OnaylayanPersonel
+   --------------------+---------------+-----------+-----------+----------------------------------+------------------
+   2026-12-28 00:22:27 | Mehmet KAYA   | A-101/B   | A-301/B   | Oda arkadaşı ile uyumsuzluk      | Sevgi ALTUN      
+   2026-12-28 00:22:27 | Zeynep ŞİMŞEK | B-101/B   | B-301/A   | Daha sessiz kat talebi           | Hakan YURTSEVER  
+   2026-12-28 00:22:27 | Ali ÇELİK     | A-102/B   | A-204/B   | Ekonomik oda tipine geçiş talebi | Sevgi ALTUN      
+   (3 satır)
+
+   AdSoyad       | Donem   | Tutar   | KalanBorc | SonOdemeTarihi | GecikmeGun | Durum       
+   --------------+---------+---------+-----------+----------------+------------+-------------
+   Serkan POLAT  | 2026-09 | 5000.00 | 5000.00   | 2026-09-10     | 109        | Ödenmedi    
+   İrem AVCI     | 2026-10 | 5000.00 | 5000.00   | 2026-10-10     | 79         | Ödenmedi    
+   Serkan POLAT  | 2026-10 | 5000.00 | 5000.00   | 2026-10-10     | 79         | Ödenmedi    
+   Berk ÖZDEMİR  | 2026-11 | 6000.00 | 3000.00   | 2026-11-10     | 48         | Kısmi Ödendi
+   Damla BOZKURT | 2026-11 | 5000.00 | 2000.00   | 2026-11-10     | 48         | Kısmi Ödendi
+   Gizem KAPLAN  | 2026-11 | 6000.00 | 3000.00   | 2026-11-10     | 48         | Kısmi Ödendi
+   İrem AVCI     | 2026-11 | 5000.00 | 5000.00   | 2026-11-10     | 48         | Ödenmedi    
+   Onur ERDOĞAN  | 2026-11 | 7500.00 | 3500.00   | 2026-11-10     | 48         | Kısmi Ödendi
+   Serkan POLAT  | 2026-11 | 5000.00 | 5000.00   | 2026-11-10     | 48         | Ödenmedi    
+   Batuhan GÜNEŞ | 2026-12 | 6000.00 | 6000.00   | 2026-12-10     | 18         | Ödenmedi    
+   Berk ÖZDEMİR  | 2026-12 | 6000.00 | 6000.00   | 2026-12-10     | 18         | Ödenmedi    
+   Damla BOZKURT | 2026-12 | 5000.00 | 5000.00   | 2026-12-10     | 18         | Ödenmedi    
+   Defne DUMAN   | 2026-12 | 5000.00 | 5000.00   | 2026-12-10     | 18         | Ödenmedi    
+   Derya UÇAR    | 2026-12 | 7500.00 | 5000.00   | 2026-12-10     | 18         | Kısmi Ödendi
+   Eren KOÇ      | 2026-12 | 7500.00 | 5000.00   | 2026-12-10     | 18         | Kısmi Ödendi
+   Furkan KURT   | 2026-12 | 6000.00 | 3500.00   | 2026-12-10     | 18         | Kısmi Ödendi
+   Gizem KAPLAN  | 2026-12 | 6000.00 | 6000.00   | 2026-12-10     | 18         | Ödenmedi    
+   İrem AVCI     | 2026-12 | 5000.00 | 5000.00   | 2026-12-10     | 18         | Ödenmedi    
+   Melis IŞIK    | 2026-12 | 9500.00 | 9500.00   | 2026-12-10     | 18         | Ödenmedi    
+   Nehir SARI    | 2026-12 | 7500.00 | 7500.00   | 2026-12-10     | 18         | Ödenmedi    
+   Onur ERDOĞAN  | 2026-12 | 7500.00 | 7500.00   | 2026-12-10     | 18         | Ödenmedi    
+   Sena TURAN    | 2026-12 | 9500.00 | 9500.00   | 2026-12-10     | 18         | Ödenmedi    
+   Serkan POLAT  | 2026-12 | 5000.00 | 5000.00   | 2026-12-10     | 18         | Ödenmedi    
+   (23 satır)
+
+   AdSoyad     | BlokAdi | OdaNo | OdaTipi     | AylikUcret
+   ------------+---------+-------+-------------+-----------
+   Kerem KILIÇ | A       | 201   | Tek Kişilik | 9500.00   
+   Ceren ÖZKAN | B       | 201   | Tek Kişilik | 9500.00   
+   Sena TURAN  | C       | 101   | Tek Kişilik | 9500.00   
+   Melis IŞIK  | C       | 102   | Tek Kişilik | 9500.00   
+   (4 satır)
+
+   AdSoyad     | AyrilisTarihi | AyrilisNedeni | IlkGiris   | KalinanGun | ToplamOdeme | IslemiYapan    
+   ------------+---------------+---------------+------------+------------+-------------+----------------
+   Oğuz DOĞAN  | 2026-12-20    | Mezuniyet     | 2026-09-14 | 97         | 20000.00    | Hakan YURTSEVER
+   Merve TEKİN | 2026-12-21    | Kendi İsteği  | 2026-09-12 | 100        | 24000.00    | Sevgi ALTUN    
+   (2 satır)

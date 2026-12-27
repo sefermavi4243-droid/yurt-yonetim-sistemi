@@ -1,0 +1,168 @@
+===== 07_test_senaryolari.sql =====
+Changed database context to 'YurtYonetimDB'.
+--- B-01 Yeni öğrenci kaydı ve otomatik yerleştirme
+   YerlestirmeID | OgrenciID | AdSoyad        | BlokAdi | OdaNo | YatakNo | OdaTipi     | AylikUcret
+   --------------+-----------+----------------+---------+-------+---------+-------------+-----------
+   44            | 41        | Nazlı YURDAKUL | B       | 102   | B       | İki Kişilik | 7500.00   
+   (1 satır)
+
+   YeniOgrenciID
+   -------------
+   41           
+   (1 satır)
+
+--- B-02 Oda değişikliği
+   OgrenciID | AdSoyad      | BlokAdi | OdaNo | YatakNo
+   ----------+--------------+---------+-------+--------
+   1         | Ahmet YILMAZ | A       | 302   | B      
+   (1 satır)
+
+--- B-03 Kısmi + tam ödeme
+   OdemeID | MakbuzNo   | Tutar   | Donem   | TahakkukDurumu
+   --------+------------+---------+---------+---------------
+   126     | MKB-000126 | 1000.00 | 2026-12 | Kısmi Ödendi  
+   (1 satır)
+
+   OdemeID | MakbuzNo   | Tutar   | Donem   | TahakkukDurumu
+   --------+------------+---------+---------+---------------
+   127     | MKB-000127 | 4000.00 | 2026-12 | Ödendi        
+   (1 satır)
+
+--- B-04 Ödeme iptali
+--- B-05 İzin talebi + onay
+   YeniIzinID
+   ----------
+   14        
+   (1 satır)
+
+--- B-06 Giriş-çıkış
+--- B-07 Oda ekleme
+   YeniOdaID
+   ---------
+   26       
+   (1 satır)
+
+--- B-08 Oda bakım durumu
+--- B-09 Görev atama + tamamlama
+   YeniGorevID
+   -----------
+   14         
+   (1 satır)
+
+--- B-10 Personel soft delete
+--- B-11 Yurttan ayrılış
+   AyrilisID | AdSoyad       | Durum   | AyrilisTarihi | AyrilisNedeni
+   ----------+---------------+---------+---------------+--------------
+   4         | Hüseyin ŞAHİN | Ayrıldı | 2026-12-28    | Nakil        
+   (1 satır)
+
+--- B-12 Hatalı kaydın silinmesi
+   YeniOgrenciID
+   -------------
+   42           
+   (1 satır)
+
+--- B-13 Aylık tahakkuk
+--- B-14 Raporlama prosedürleri
+   BlokAdi | Cinsiyet | OdaSayisi | ToplamYatak | Dolu | Bos | Arizali | DolulukYuzde
+   --------+----------+-----------+-------------+------+-----+---------+-------------
+   A       | Erkek    | 11        | 29          | 17   | 11  | 1       | 58.6        
+   B       | Kız      | 10        | 26          | 15   | 11  | 0       | 57.7        
+   C       | Kız      | 5         | 11          | 4    | 4   | 3       | 36.4        
+   (3 satır)
+
+   OgrenciID | AdSoyad        | Telefon     | VeliTelefon | BorcluDonemSayisi | ToplamBorc | EnUzunGecikmeGun
+   ----------+----------------+-------------+-------------+-------------------+------------+-----------------
+   16        | Serkan POLAT   | 05301000016 | 05401000016 | 5                 | 25000.00   | 109             
+   34        | İrem AVCI      | 05302000014 | 05402000014 | 4                 | 20000.00   | 79              
+   35        | Sena TURAN     | 05302000015 | 05402000015 | 2                 | 19000.00   | 18              
+   36        | Melis IŞIK     | 05302000016 | 05402000016 | 2                 | 19000.00   | 18              
+   17        | Onur ERDOĞAN   | 05301000017 | 05401000017 | 3                 | 18500.00   | 48              
+   19        | Arda AKSOY     | 05301000019 | 05401000019 | 2                 | 15000.00   | 0               
+   37        | Nehir SARI     | 05302000017 | 05402000017 | 2                 | 15000.00   | 18              
+   32        | Gizem KAPLAN   | 05302000012 | 05402000012 | 3                 | 15000.00   | 48              
+   39        | Buse COŞKUN    | 05302000019 | 05402000019 | 2                 | 15000.00   | 0               
+   31        | Derya UÇAR     | 05302000011 | 05402000011 | 2                 | 12500.00   | 18              
+   13        | Eren KOÇ       | 05301000013 | 05401000013 | 2                 | 12500.00   | 18              
+   18        | Batuhan GÜNEŞ  | 05301000018 | 05401000018 | 2                 | 12000.00   | 18              
+   15        | Berk ÖZDEMİR   | 05301000015 | 05401000015 | 2                 | 12000.00   | 18              
+   33        | Damla BOZKURT  | 05302000013 | 05402000013 | 3                 | 11000.00   | 48              
+   38        | Defne DUMAN    | 05302000018 | 05402000018 | 2                 | 10000.00   | 18              
+   29        | Ceren ÖZKAN    | 05302000009 | 05402000009 | 1                 | 9500.00    | 0               
+   14        | Furkan KURT    | 05301000014 | 05401000014 | 2                 | 9500.00    | 18              
+   11        | Kerem KILIÇ    | 05301000011 | 05401000011 | 1                 | 9500.00    | 0               
+   12        | Yusuf ASLAN    | 05301000012 | 05401000012 | 1                 | 7500.00    | 0               
+   2         | Mehmet KAYA    | 05301000002 | 05401000002 | 1                 | 7500.00    | 0               
+   3         | Mustafa DEMİR  | 05301000003 | 05401000003 | 1                 | 7500.00    | 0               
+   21        | Ayşe KARA      | 05302000001 | 05402000001 | 1                 | 7500.00    | 0               
+   22        | Zeynep ŞİMŞEK  | 05302000002 | 05402000002 | 1                 | 7500.00    | 0               
+   23        | Elif ÇETİN     | 05302000003 | 05402000003 | 1                 | 7500.00    | 0               
+   30        | Ece AKTAŞ      | 05302000010 | 05402000010 | 1                 | 7500.00    | 0               
+   41        | Nazlı YURDAKUL | 05303000001 | 05403000001 | 1                 | 7500.00    | 0               
+   24        | Fatma YALÇIN   | 05302000004 | 05402000004 | 1                 | 6000.00    | 0               
+   26        | Esra ACAR      | 05302000006 | 05402000006 | 1                 | 6000.00    | 0               
+   1         | Ahmet YILMAZ   | 05301000001 | 05401000001 | 1                 | 6000.00    | 0               
+   6         | Emre YILDIZ    | 05301000006 | 05401000006 | 1                 | 6000.00    | 0               
+   7         | Burak AYDIN    | 05301000007 | 05401000007 | 1                 | 6000.00    | 0               
+   (31 satır)
+
+   Donem   | Tutar   | Odenen | Kalan   | SonOdemeTarihi | Durum    | GecikmeGun | OdemeAdedi
+   --------+---------+--------+---------+----------------+----------+------------+-----------
+   2026-09 | 5000.00 | 0.00   | 5000.00 | 2026-09-10     | Ödenmedi | 109        | 0         
+   2026-10 | 5000.00 | 0.00   | 5000.00 | 2026-10-10     | Ödenmedi | 79         | 0         
+   2026-11 | 5000.00 | 0.00   | 5000.00 | 2026-11-10     | Ödenmedi | 48         | 0         
+   2026-12 | 5000.00 | 0.00   | 5000.00 | 2026-12-10     | Ödenmedi | 18         | 0         
+   2027-01 | 5000.00 | 0.00   | 5000.00 | 2027-01-10     | Ödenmedi | 0          | 0         
+   (5 satır)
+
+=================== TEST SONUÇLARI ===================
+   No   | Test                                     | BeklenenHata | AlinanHata | Sonuc    | Mesaj                                   
+   -----+------------------------------------------+--------------+------------+----------+-----------------------------------------
+   B-01 | Yeni öğrenci kaydı + otomatik yerleştirm | NULL         | NULL       | BAŞARILI | Nazlı YURDAKUL -> B-102/B               
+   B-02 | Oda değişikliği (yatak durumları otomati | NULL         | NULL       | BAŞARILI | Eski yatak #62 = Boş, yeni yatak #39 = D
+   B-03 | Kısmi + tam ödeme, tahakkuk durumunun ot | NULL         | NULL       | BAŞARILI | 1. ödeme sonrası: Kısmi Ödendi / 2. ödem
+   B-04 | Ödeme iptali (tahakkuk durumu geri döner | NULL         | NULL       | BAŞARILI | İptal sonrası tahakkuk durumu: Kısmi Öde
+   B-05 | İzin talebi oluşturma ve onaylama        | NULL         | NULL       | BAŞARILI | İzin #14 durumu: Onaylandı              
+   B-06 | Giriş-çıkış kaydı (son hareketin tersi)  | NULL         | NULL       | BAŞARILI | Önceki hareket: Giriş, yeni hareket: Çık
+   B-07 | Oda ekleme (kapasite kadar yatak otomati | NULL         | NULL       | BAŞARILI | A-401 için oluşturulan yatak sayısı: 3  
+   B-08 | Oda bakım/aktif geçişi (yatak durumları  | NULL         | NULL       | BAŞARILI | Bakımda arızalı yatak: 3, aktifte boş ya
+   B-09 | Görev atama ve tamamlama (tarih otomatik | NULL         | NULL       | BAŞARILI | Görev #14 tamamlanma tarihi: 2026-12-28 
+   B-10 | Personel silme isteği -> pasife alma (ka | NULL         | NULL       | BAŞARILI | Personel #5 tabloda duruyor, Aktif = 0  
+   B-11 | Ayrılış (yatak boşalır, durum Ayrıldı, b | NULL         | NULL       | BAŞARILI | Öğrenci: Ayrıldı, yatak: Boş            
+   B-12 | Geçmişi olmayan öğrenci kaydının silinme | NULL         | NULL       | BAŞARILI | Öğrenci #42 silindi ve loglandı         
+   B-13 | Aylık tahakkuk oluşturma (tekrar çalıştı | NULL         | NULL       | BAŞARILI | 2027-01: ilk çalıştırma 36 kayıt, ikinci
+   B-14 | Raporlama prosedürleri (doluluk, borçlu, | NULL         | NULL       | BAŞARILI | Rapor sonuç kümeleri üretildi           
+   H-01 | Erkek öğrenciyi kız bloğuna yerleştirme  | 50014        | 50014      | BAŞARILI | Öğrencinin cinsiyeti ile bloğun cinsiyet
+   H-02 | Dolu yatağa yerleştirme (sp_OgrenciYerle | 51005        | 51005      | BAŞARILI | Seçilen yatak mevcut değil veya boş deği
+   H-03 | Dolu yatağa doğrudan kayıt (filtreli UNI | 2601         | 2601       | BAŞARILI | Cannot insert duplicate key row in objec
+   H-04 | Bakımdaki odanın (arızalı) yatağına yerl | 50012        | 50012      | BAŞARILI | Seçilen yatak boş değil (dolu veya arıza
+   H-05 | Kalan borçtan fazla ödeme (sp_OdemeYap)  | 51063        | 51063      | BAŞARILI | Ödeme tutarı kalan borçtan fazla olamaz.
+   H-06 | Fazla ödemenin doğrudan tabloya girilmes | 50020        | 50020      | BAŞARILI | Ödeme tutarı, tahakkukun kalan borcundan
+   H-07 | Negatif ödeme tutarı (CHECK kısıtı)      | 547          | 547        | BAŞARILI | The INSERT statement conflicted with the
+   H-08 | Borçlu öğrencinin ayrılışı (sp_OgrenciAy | 51112        | 51112      | BAŞARILI | Öğrencinin 25.000,00 TL ödenmemiş borcu 
+   H-09 | Borçlu öğrencinin ayrılış kaydı doğrudan | 50061        | 50061      | BAŞARILI | Ödenmemiş borcu bulunan öğrencinin yurtt
+   H-10 | Geçmiş kaydı olan öğrencinin silinmesi   | 50030        | 50030      | BAŞARILI | Geçmiş kaydı (yerleştirme, ödeme, izin v
+   H-11 | Yerleştirme (konaklama) geçmişinin silin | 50017        | 50017      | BAŞARILI | Yerleştirme (konaklama) geçmişi silineme
+   H-12 | İçinde öğrenci kalan odanın bakıma alınm | 50003        | 50003      | BAŞARILI | İçinde öğrenci kalan oda bakıma alınamaz
+   H-13 | Art arda iki aynı tip giriş-çıkış hareke | 50042        | 50042      | BAŞARILI | Öğrencinin bir önceki hareketi ile aynı 
+   H-14 | Yurttan ayrılmış öğrenci için giriş kayd | 50040        | 50040      | BAŞARILI | Giriş-çıkış kaydı yalnızca yurtta aktif 
+   H-15 | Mevcut izinle tarihi çakışan izin talebi | 50051        | 50051      | BAŞARILI | Öğrencinin bu tarihlerle çakışan başka b
+   H-16 | Reddedilmiş iznin onaylanmaya çalışılmas | 50052        | 50052      | BAŞARILI | Sonuçlanmış (onaylanmış/reddedilmiş) izi
+   H-17 | Harf içeren T.C. kimlik numarası (CHECK  | 547          | 547        | BAŞARILI | The INSERT statement conflicted with the
+   H-18 | Aynı T.C. kimlik numarası ile ikinci kay | 2627         | 2627       | BAŞARILI | Violation of UNIQUE KEY constraint 'UQ_O
+   H-19 | 16 yaşından küçük öğrenci kaydı (CHECK k | 547          | 547        | BAŞARILI | The INSERT statement conflicted with the
+   H-20 | Açık görevi olan personelin pasife alınm | 50070        | 50070      | BAŞARILI | Açık (tamamlanmamış) görevi olan persone
+   H-21 | Pasif personele görev atanması           | 50071        | 50071      | BAŞARILI | Pasif (işten ayrılmış) personele görev a
+   H-22 | Ödeme kaydının sonradan güncellenmesi    | 50021        | 50021      | BAŞARILI | Ödeme kayıtları güncellenemez. Hatalı öd
+   H-23 | Öğrenci durumunun ayrılış işlemi olmadan | 50032        | 50032      | BAŞARILI | Öğrencinin durumu doğrudan değiştirileme
+   H-24 | Bloğun kat sayısını aşan katta oda tanım | 50001        | 50001      | BAŞARILI | Oda katı, bloğun kat sayısından büyük ol
+   H-25 | Tahakkuk tutarının yapılan ödemelerin al | 50023        | 50023      | BAŞARILI | Tahakkuk tutarı, yapılmış ödemelerin top
+   H-26 | Ayrılış kaydının silinmesi (geri alınmas | 50063        | 50063      | BAŞARILI | Ayrılış kayıtları değiştirilemez veya si
+   H-27 | Giriş-çıkış kayıtlarının silinmesi       | 50043        | 50043      | BAŞARILI | Giriş-çıkış kayıtları değiştirilemez vey
+   H-28 | Öğrenci kalan yatağın durumunun elle Boş | 50005        | 50005      | BAŞARILI | Öğrenci kalan bir yatağın durumu Boş/Arı
+   (42 satır)
+
+   ToplamTest | Basarili | Basarisiz
+   -----------+----------+----------
+   42         | 42       | 0        
+   (1 satır)

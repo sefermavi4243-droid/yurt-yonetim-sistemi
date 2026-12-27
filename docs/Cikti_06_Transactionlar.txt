@@ -1,0 +1,45 @@
+===== 06_transactionlar.sql =====
+Changed database context to 'YurtYonetimDB'.
+================ TR1: Toplu yerleştirme (COMMIT) ================
+Önce -> Boş yatak sayısı: 25, Tahakkuk sayısı: 137
+TR1 COMMIT edildi: iki öğrenci yerleştirildi ve tahakkukları oluşturuldu.
+Sonra -> Boş yatak sayısı: 23, Tahakkuk sayısı: 139
+   OgrenciID | AdSoyad     | BlokAdi | OdaNo | YatakNo | AylikUcret
+   ----------+-------------+---------+-------+---------+-----------
+   19        | Arda AKSOY  | A       | 101   | B       | 7500.00   
+   39        | Buse COŞKUN | B       | 101   | B       | 7500.00   
+   (2 satır)
+
+================ TR2: Hatalı toplu yerleştirme (ROLLBACK) ================
+Önce -> Yerleştirme sayısı: 41, Tahakkuk sayısı: 139
+Adım 1 tamam: öğrenci 20 yerleştirildi (henüz COMMIT edilmedi).
+Adım 2 tamam: öğrenci 20 için tahakkuk oluşturuldu.
+HATA yakalandı: Öğrencinin cinsiyeti ile bloğun cinsiyeti uyuşmuyor.
+XACT_STATE() = -1 (-1: işlem commit edilemez durumda)
+TR2 ROLLBACK edildi: tüm adımlar geri alındı.
+Sonra -> Yerleştirme sayısı: 41, Tahakkuk sayısı: 139
+Öğrenci 20 yerleşik mi? HAYIR (geri alındı)
+================ TR3: Ödeme + ayrılış (ROLLBACK) ================
+Önce -> Ödeme sayısı: 122, Öğrenci 16 toplam borç: 20000.00
+Adım 1 tamam: 2000 TL kısmi ödeme alındı.
+HATA yakalandı: Ödenmemiş borcu bulunan öğrencinin yurttan ayrılış işlemi yapılamaz.
+TR3 ROLLBACK edildi: ödeme kaydı da geri alındı.
+Sonra -> Ödeme sayısı: 122, Öğrenci 16 toplam borç: 20000.00, Öğrenci 16 durumu: Aktif
+================ TR4: SAVE TRANSACTION (kısmi ROLLBACK) ================
+   Donem   | Tutar   | Odenen  | Kalan   | Durum       
+   --------+---------+---------+---------+-------------
+   2026-11 | 6000.00 | 3000.00 | 3000.00 | Kısmi Ödendi
+   2026-12 | 6000.00 | 0.00    | 6000.00 | Ödenmedi    
+   (2 satır)
+
+Kasım borcu (3000.00 TL) ödendi.
+Kayıt noktası oluşturuldu: KasimOdendi
+HATA yakalandı: The INSERT statement conflicted with the CHECK constraint "CK_Odemeler_Tutar". The conflict occurred in database "YurtYonetimDB", table "dbo.Odemeler", column 'Tutar'.
+XACT_STATE() = 1 (1: işlem hâlâ commit edilebilir)
+Yalnızca kayıt noktasından sonrası geri alındı.
+TR4 COMMIT edildi: Kasım ödemesi kalıcı hale geldi.
+   Donem   | Tutar   | Odenen  | Kalan   | Durum   
+   --------+---------+---------+---------+---------
+   2026-11 | 6000.00 | 6000.00 | 0.00    | Ödendi  
+   2026-12 | 6000.00 | 0.00    | 6000.00 | Ödenmedi
+   (2 satır)
