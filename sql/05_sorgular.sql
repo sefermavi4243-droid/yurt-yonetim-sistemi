@@ -4,7 +4,7 @@ GO
 /* ---------------------------------------------------------------------
    S1 - Yurtta kalan öğrencilerin oda ve okul bilgileri
    İhtiyaç : Öğrenci yerleştirme listesi (resepsiyon / idare)
-   Yapılar : INNER JOIN (6 tablo), WHERE, ORDER BY
+   Yapılar : INNER JOIN (7 tablo), WHERE, ORDER BY
    --------------------------------------------------------------------- */
 SELECT  o.OgrenciID, o.Ad + N' ' + o.Soyad AS AdSoyad, u.UniversiteAdi, o.Bolum,
         b.BlokAdi + N'-' + od.OdaNo + N'/' + y.YatakNo AS Konum, t.TipAdi AS OdaTipi,
