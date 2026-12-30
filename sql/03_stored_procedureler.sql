@@ -49,18 +49,18 @@ GO
 -- Yeni öğrenci kaydı açar; istenirse aynı işlem içinde yerleştirir.
 -- Yerleştirme başarısız olursa öğrenci kaydı da geri alınır.
 CREATE PROCEDURE sp_OgrenciEkle
-    @TCKimlikNo     CHAR(11),
+    @TCKimlikNo     VARCHAR(20),   -- kolondan geniş: fazla hane kırpılmasın, hata versin
     @Ad             NVARCHAR(50),
     @Soyad          NVARCHAR(50),
     @Cinsiyet       CHAR(1),
     @DogumTarihi    DATE,
-    @Telefon        VARCHAR(11),
+    @Telefon        VARCHAR(20),
     @Eposta         NVARCHAR(100),
     @UniversiteID   INT,
     @Bolum          NVARCHAR(100),
     @SinifDuzeyi    TINYINT,
     @VeliAdSoyad    NVARCHAR(100),
-    @VeliTelefon    VARCHAR(11),
+    @VeliTelefon    VARCHAR(20),
     @Yerlestir      BIT = 0,
     @YatakID        INT = NULL,
     @YeniOgrenciID  INT = NULL OUTPUT
@@ -101,12 +101,12 @@ GO
 -- SP3 - sp_OgrenciGuncelle : İletişim / okul bilgilerini günceller
 CREATE PROCEDURE sp_OgrenciGuncelle
     @OgrenciID    INT,
-    @Telefon      VARCHAR(11),
+    @Telefon      VARCHAR(20),
     @Eposta       NVARCHAR(100),
     @Bolum        NVARCHAR(100),
     @SinifDuzeyi  TINYINT,
     @VeliAdSoyad  NVARCHAR(100),
-    @VeliTelefon  VARCHAR(11)
+    @VeliTelefon  VARCHAR(20)
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -421,11 +421,11 @@ GO
 
 -- SP15 - sp_PersonelEkle
 CREATE PROCEDURE sp_PersonelEkle
-    @TCKimlikNo  CHAR(11),
+    @TCKimlikNo  VARCHAR(20),
     @Ad          NVARCHAR(50),
     @Soyad       NVARCHAR(50),
     @UnvanID     INT,
-    @Telefon     VARCHAR(11),
+    @Telefon     VARCHAR(20),
     @Eposta      NVARCHAR(100),
     @Maas        DECIMAL(10,2)
 AS

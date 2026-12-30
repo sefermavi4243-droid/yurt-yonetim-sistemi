@@ -38,7 +38,7 @@ CONSTRAINT_MESSAGES = {
     "CK_Personeller_Telefon": "Telefon numarası 05XXXXXXXXX biçiminde (11 hane) olmalıdır.",
     "CK_Ogrenciler_Eposta": "Geçerli bir e-posta adresi giriniz.",
     "CK_Personeller_Eposta": "Geçerli bir e-posta adresi giriniz.",
-    "CK_Ogrenciler_Yas": "Öğrenci en az 16 yaşında olmalıdır.",
+    "CK_Ogrenciler_Yas": "Öğrenci en az 16, kayıt tarihinde en fazla 40 yaşında olmalıdır.",
     "CK_Ogrenciler_Sinif": "Sınıf düzeyi 0 (hazırlık) ile 6 arasında olmalıdır.",
     "CK_Odemeler_Tutar": "Ödeme tutarı sıfırdan büyük olmalıdır.",
     "CK_Izinler_Tarih": "İzin bitişi başlangıçtan önce olamaz ve izin en fazla 30 gün olabilir.",
@@ -54,6 +54,14 @@ CONSTRAINT_MESSAGES = {
     "UX_Yerlestirmeler_AktifOgrenci": "Öğrencinin zaten aktif bir yerleştirmesi var.",
 }
 
+# Kolona sığmayan değer (hata 2628): kolon adına göre açıklama
+TRUNCATION_MESSAGES = {
+    "TCKimlikNo": "T.C. kimlik numarası 11 haneden uzun olamaz.",
+    "VeliTelefon": "Veli telefonu 05XXXXXXXXX biçiminde (11 hane) olmalıdır.",
+    "Telefon": "Telefon numarası 05XXXXXXXXX biçiminde (11 hane) olmalıdır.",
+}
+_TRUNC_RE = re.compile(r"column '(\w+)'")
+
 _MSG_RE = re.compile(r"\[SQL Server\]([^\[]*?)\s*\((\d+)\)\s*(?:\(SQL\w+\))?\s*(?:;|$)")
 
 
@@ -68,6 +76,10 @@ def translate_error(err: Exception) -> DBError:
         if "statement has been terminated" not in m.lower():
             msg, num = m, n
             break
+    if num == "2628":
+        col = _TRUNC_RE.search(msg)
+        if col and col.group(1) in TRUNCATION_MESSAGES:
+            return DBError(TRUNCATION_MESSAGES[col.group(1)], 2628)
     for key, friendly in CONSTRAINT_MESSAGES.items():
         if key in msg:
             return DBError(friendly, int(num))

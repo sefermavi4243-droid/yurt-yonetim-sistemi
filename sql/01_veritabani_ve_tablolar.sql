@@ -107,7 +107,8 @@ CREATE TABLE Ogrenciler (
     CONSTRAINT UQ_Ogrenciler_Eposta        UNIQUE (Eposta),
     CONSTRAINT CK_Ogrenciler_TC            CHECK (TCKimlikNo NOT LIKE '%[^0-9]%' AND LEFT(TCKimlikNo,1) <> '0'),
     CONSTRAINT CK_Ogrenciler_Cinsiyet      CHECK (Cinsiyet IN ('E','K')),
-    CONSTRAINT CK_Ogrenciler_Yas           CHECK (DogumTarihi <= DATEADD(YEAR, -16, CAST(GETDATE() AS DATE))),
+    CONSTRAINT CK_Ogrenciler_Yas           CHECK (DogumTarihi <= DATEADD(YEAR, -16, CAST(GETDATE() AS DATE))
+                                               AND DogumTarihi >= DATEADD(YEAR, -40, KayitTarihi)),
     CONSTRAINT CK_Ogrenciler_Telefon       CHECK (Telefon LIKE '05[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'),
     CONSTRAINT CK_Ogrenciler_VeliTelefon   CHECK (VeliTelefon LIKE '05[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'),
     CONSTRAINT CK_Ogrenciler_Eposta        CHECK (Eposta LIKE N'%_@_%._%'),

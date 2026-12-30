@@ -628,6 +628,32 @@ BEGIN CATCH
 END CATCH
 GO
 
+/* H-29: 12 haneli T.C. ile öğrenci kaydı (kolon uzunluğu) */
+DECLARE @No VARCHAR(5) = 'H-29', @Ad NVARCHAR(150) = N'12 haneli T.C. kimlik numarası ile öğrenci kaydı', @Bek INT = 2628;
+BEGIN TRY
+    EXEC sp_OgrenciEkle '302345678101', N'Uzun', N'TC', 'E', '2005-01-01', '05303000012', N'uzun.tc@ogr.local',
+                        1, N'Fizik', 1, N'Veli', '05403000012';
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, NULL, N'BAŞARISIZ', N'İşlem engellenmedi');
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK;
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, ERROR_NUMBER(), CASE WHEN ERROR_NUMBER() = @Bek THEN N'BAŞARILI' ELSE N'BAŞARISIZ' END, ERROR_MESSAGE());
+END CATCH
+GO
+
+/* H-30: 40 yaşından büyük öğrenci (CHECK) */
+DECLARE @No VARCHAR(5) = 'H-30', @Ad NVARCHAR(150) = N'40 yaşından büyük öğrenci kaydı (CHECK kısıtı)', @Bek INT = 547;
+BEGIN TRY
+    EXEC sp_OgrenciEkle '30234567810', N'Yaşlı', N'Kayıt', 'E', '1900-01-01', '05303000013', N'yasli.kayit@ogr.local',
+                        1, N'Fizik', 1, N'Veli', '05403000013';
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, NULL, N'BAŞARISIZ', N'İşlem engellenmedi');
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK;
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, ERROR_NUMBER(), CASE WHEN ERROR_NUMBER() = @Bek THEN N'BAŞARILI' ELSE N'BAŞARISIZ' END, ERROR_MESSAGE());
+END CATCH
+GO
+
 -- ÖZET
 PRINT N'=================== TEST SONUÇLARI ===================';
 SELECT No, Test, BeklenenHata, AlinanHata, Sonuc, Mesaj FROM #TestSonuclari ORDER BY No;

@@ -53,7 +53,7 @@ Changed database context to 'YurtYonetimDB'.
 --- B-11 Yurttan ayrılış
    AyrilisID | AdSoyad       | Durum   | AyrilisTarihi | AyrilisNedeni
    ----------+---------------+---------+---------------+--------------
-   4         | Hüseyin ŞAHİN | Ayrıldı | 2026-12-28    | Nakil        
+   4         | Hüseyin ŞAHİN | Ayrıldı | 2026-12-31    | Nakil        
    (1 satır)
 
 --- B-12 Hatalı kaydın silinmesi
@@ -73,23 +73,23 @@ Changed database context to 'YurtYonetimDB'.
 
    OgrenciID | AdSoyad        | Telefon     | VeliTelefon | BorcluDonemSayisi | ToplamBorc | EnUzunGecikmeGun
    ----------+----------------+-------------+-------------+-------------------+------------+-----------------
-   16        | Serkan POLAT   | 05301000016 | 05401000016 | 5                 | 25000.00   | 109             
-   34        | İrem AVCI      | 05302000014 | 05402000014 | 4                 | 20000.00   | 79              
-   35        | Sena TURAN     | 05302000015 | 05402000015 | 2                 | 19000.00   | 18              
-   36        | Melis IŞIK     | 05302000016 | 05402000016 | 2                 | 19000.00   | 18              
-   17        | Onur ERDOĞAN   | 05301000017 | 05401000017 | 3                 | 18500.00   | 48              
+   16        | Serkan POLAT   | 05301000016 | 05401000016 | 5                 | 25000.00   | 112             
+   34        | İrem AVCI      | 05302000014 | 05402000014 | 4                 | 20000.00   | 82              
+   35        | Sena TURAN     | 05302000015 | 05402000015 | 2                 | 19000.00   | 21              
+   36        | Melis IŞIK     | 05302000016 | 05402000016 | 2                 | 19000.00   | 21              
+   17        | Onur ERDOĞAN   | 05301000017 | 05401000017 | 3                 | 18500.00   | 51              
    19        | Arda AKSOY     | 05301000019 | 05401000019 | 2                 | 15000.00   | 0               
-   37        | Nehir SARI     | 05302000017 | 05402000017 | 2                 | 15000.00   | 18              
-   32        | Gizem KAPLAN   | 05302000012 | 05402000012 | 3                 | 15000.00   | 48              
+   37        | Nehir SARI     | 05302000017 | 05402000017 | 2                 | 15000.00   | 21              
+   32        | Gizem KAPLAN   | 05302000012 | 05402000012 | 3                 | 15000.00   | 51              
    39        | Buse COŞKUN    | 05302000019 | 05402000019 | 2                 | 15000.00   | 0               
-   31        | Derya UÇAR     | 05302000011 | 05402000011 | 2                 | 12500.00   | 18              
-   13        | Eren KOÇ       | 05301000013 | 05401000013 | 2                 | 12500.00   | 18              
-   18        | Batuhan GÜNEŞ  | 05301000018 | 05401000018 | 2                 | 12000.00   | 18              
-   15        | Berk ÖZDEMİR   | 05301000015 | 05401000015 | 2                 | 12000.00   | 18              
-   33        | Damla BOZKURT  | 05302000013 | 05402000013 | 3                 | 11000.00   | 48              
-   38        | Defne DUMAN    | 05302000018 | 05402000018 | 2                 | 10000.00   | 18              
+   31        | Derya UÇAR     | 05302000011 | 05402000011 | 2                 | 12500.00   | 21              
+   13        | Eren KOÇ       | 05301000013 | 05401000013 | 2                 | 12500.00   | 21              
+   18        | Batuhan GÜNEŞ  | 05301000018 | 05401000018 | 2                 | 12000.00   | 21              
+   15        | Berk ÖZDEMİR   | 05301000015 | 05401000015 | 2                 | 12000.00   | 21              
+   33        | Damla BOZKURT  | 05302000013 | 05402000013 | 3                 | 11000.00   | 51              
+   38        | Defne DUMAN    | 05302000018 | 05402000018 | 2                 | 10000.00   | 21              
    29        | Ceren ÖZKAN    | 05302000009 | 05402000009 | 1                 | 9500.00    | 0               
-   14        | Furkan KURT    | 05301000014 | 05401000014 | 2                 | 9500.00    | 18              
+   14        | Furkan KURT    | 05301000014 | 05401000014 | 2                 | 9500.00    | 21              
    11        | Kerem KILIÇ    | 05301000011 | 05401000011 | 1                 | 9500.00    | 0               
    12        | Yusuf ASLAN    | 05301000012 | 05401000012 | 1                 | 7500.00    | 0               
    2         | Mehmet KAYA    | 05301000002 | 05401000002 | 1                 | 7500.00    | 0               
@@ -108,10 +108,10 @@ Changed database context to 'YurtYonetimDB'.
 
    Donem   | Tutar   | Odenen | Kalan   | SonOdemeTarihi | Durum    | GecikmeGun | OdemeAdedi
    --------+---------+--------+---------+----------------+----------+------------+-----------
-   2026-09 | 5000.00 | 0.00   | 5000.00 | 2026-09-10     | Ödenmedi | 109        | 0         
-   2026-10 | 5000.00 | 0.00   | 5000.00 | 2026-10-10     | Ödenmedi | 79         | 0         
-   2026-11 | 5000.00 | 0.00   | 5000.00 | 2026-11-10     | Ödenmedi | 48         | 0         
-   2026-12 | 5000.00 | 0.00   | 5000.00 | 2026-12-10     | Ödenmedi | 18         | 0         
+   2026-09 | 5000.00 | 0.00   | 5000.00 | 2026-09-10     | Ödenmedi | 112        | 0         
+   2026-10 | 5000.00 | 0.00   | 5000.00 | 2026-10-10     | Ödenmedi | 82         | 0         
+   2026-11 | 5000.00 | 0.00   | 5000.00 | 2026-11-10     | Ödenmedi | 51         | 0         
+   2026-12 | 5000.00 | 0.00   | 5000.00 | 2026-12-10     | Ödenmedi | 21         | 0         
    2027-01 | 5000.00 | 0.00   | 5000.00 | 2027-01-10     | Ödenmedi | 0          | 0         
    (5 satır)
 
@@ -126,7 +126,7 @@ Changed database context to 'YurtYonetimDB'.
    B-06 | Giriş-çıkış kaydı (son hareketin tersi)  | NULL         | NULL       | BAŞARILI | Önceki hareket: Giriş, yeni hareket: Çık
    B-07 | Oda ekleme (kapasite kadar yatak otomati | NULL         | NULL       | BAŞARILI | A-401 için oluşturulan yatak sayısı: 3  
    B-08 | Oda bakım/aktif geçişi (yatak durumları  | NULL         | NULL       | BAŞARILI | Bakımda arızalı yatak: 3, aktifte boş ya
-   B-09 | Görev atama ve tamamlama (tarih otomatik | NULL         | NULL       | BAŞARILI | Görev #14 tamamlanma tarihi: 2026-12-28 
+   B-09 | Görev atama ve tamamlama (tarih otomatik | NULL         | NULL       | BAŞARILI | Görev #14 tamamlanma tarihi: 2026-12-31 
    B-10 | Personel silme isteği -> pasife alma (ka | NULL         | NULL       | BAŞARILI | Personel #5 tabloda duruyor, Aktif = 0  
    B-11 | Ayrılış (yatak boşalır, durum Ayrıldı, b | NULL         | NULL       | BAŞARILI | Öğrenci: Ayrıldı, yatak: Boş            
    B-12 | Geçmişi olmayan öğrenci kaydının silinme | NULL         | NULL       | BAŞARILI | Öğrenci #42 silindi ve loglandı         
@@ -160,9 +160,11 @@ Changed database context to 'YurtYonetimDB'.
    H-26 | Ayrılış kaydının silinmesi (geri alınmas | 50063        | 50063      | BAŞARILI | Ayrılış kayıtları değiştirilemez veya si
    H-27 | Giriş-çıkış kayıtlarının silinmesi       | 50043        | 50043      | BAŞARILI | Giriş-çıkış kayıtları değiştirilemez vey
    H-28 | Öğrenci kalan yatağın durumunun elle Boş | 50005        | 50005      | BAŞARILI | Öğrenci kalan bir yatağın durumu Boş/Arı
-   (42 satır)
+   H-29 | 12 haneli T.C. kimlik numarası ile öğren | 2628         | 2628       | BAŞARILI | String or binary data would be truncated
+   H-30 | 40 yaşından büyük öğrenci kaydı (CHECK k | 547          | 547        | BAŞARILI | The INSERT statement conflicted with the
+   (44 satır)
 
    ToplamTest | Basarili | Basarisiz
    -----------+----------+----------
-   42         | 42       | 0        
+   44         | 44       | 0        
    (1 satır)
