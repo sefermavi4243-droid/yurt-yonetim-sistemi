@@ -4,21 +4,26 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QFont, QGuiApplication
-from PySide6.QtWidgets import (QApplication, QButtonGroup, QFrame, QHBoxLayout, QLabel, QMainWindow, QPushButton,
-                               QStackedWidget, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QApplication, QButtonGroup, QDialog, QFrame, QHBoxLayout, QLabel, QMainWindow,
+                               QPushButton, QStackedWidget, QVBoxLayout, QWidget)
 
 from db import Database, DBError
 from ui import theme as T
+from ui.login import LoginDialog
 from ui.pages import PAGES
-from ui.widgets import IconChip, MessageDialog, Toast, label
+from ui.student_pages import STUDENT_PAGES
+from ui.widgets import IconChip, MessageDialog, Toast, button, label
 
 APP_TITLE = "Yurt Yönetim Sistemi"
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, db):
+    def __init__(self, db, user):
         super().__init__()
         self.db = db
+        self.user = user
+        self.page_list = PAGES if user["rol"] == "admin" else STUDENT_PAGES
+        self.logged_out = False
         self.setWindowTitle(APP_TITLE)
         root = QWidget()
         self.setCentralWidget(root)
@@ -31,7 +36,7 @@ class MainWindow(QMainWindow):
         lay.addWidget(self.stack, 1)
         self.pages = {}
         self.toast_w = Toast(root)
-        self.show_page(PAGES[0][1])
+        self.show_page(self.page_list[0][1])
 
     # Kenar menü
     def _sidebar(self):
@@ -47,7 +52,7 @@ class MainWindow(QMainWindow):
         col = QVBoxLayout()
         col.setSpacing(0)
         col.addWidget(label("Yurt Yönetim", "brandTitle"))
-        col.addWidget(label("Yönetim paneli", "brandSub"))
+        col.addWidget(label("Yönetim paneli" if self.user["rol"] == "admin" else "Öğrenci paneli", "brandSub"))
         brand.addLayout(col)
         brand.addStretch()
         v.addLayout(brand)
@@ -55,7 +60,7 @@ class MainWindow(QMainWindow):
         self.group = QButtonGroup(self)
         self.group.setExclusive(True)
         self.nav = {}
-        for grp, name, ic, _ in PAGES:
+        for grp, name, ic, _ in self.page_list:
             if grp:
                 v.addWidget(label(grp, "navGroup"))
             b = QPushButton(name)
@@ -68,6 +73,15 @@ class MainWindow(QMainWindow):
             v.addWidget(b)
             self.nav[name] = b
         v.addStretch()
+        who = QHBoxLayout()
+        who.setContentsMargins(4, 0, 0, 6)
+        col = QVBoxLayout()
+        col.setSpacing(0)
+        col.addWidget(label(self.user["ad"], "detailVal"))
+        col.addWidget(label("Yönetici" if self.user["rol"] == "admin" else "Öğrenci", "dbStatusText"))
+        who.addLayout(col, 1)
+        who.addWidget(button("Çıkış", self.logout, "secondary", "logout", "Oturumu kapat"))
+        v.addLayout(who)
         st = QFrame()
         st.setObjectName("dbStatus")
         h = QHBoxLayout(st)
@@ -84,8 +98,12 @@ class MainWindow(QMainWindow):
         v.addWidget(st)
         return side
 
+    def logout(self):
+        self.logged_out = True
+        self.close()
+
     def show_page(self, name):
-        cls = next(p[3] for p in PAGES if p[1] == name)
+        cls = next(p[3] for p in self.page_list if p[1] == name)
         if name not in self.pages:
             page = cls(self)
             self.pages[name] = page
@@ -115,7 +133,7 @@ class MainWindow(QMainWindow):
     def take_screenshots(self, outdir):
         out = Path(outdir)
         out.mkdir(parents=True, exist_ok=True)
-        names = [p[1] for p in PAGES]
+        names = [p[1] for p in self.page_list]
 
         def step(i=0):
             if i >= len(names):
@@ -145,16 +163,28 @@ def main():
         MessageDialog(None, "Bağlantı hatası", f"SQL Server'a bağlanılamadı.\n\n{e}\n\n"
                       "sql klasöründeki betiklerin çalıştırıldığından emin olun.", "danger").exec()
         sys.exit(1)
-    win = MainWindow(db)
-    scr = app.primaryScreen().availableGeometry()
-    w, h = min(1440, scr.width() - 40), min(880, scr.height() - 40)
-    win.resize(w, h)
-    win.move(scr.x() + (scr.width() - w) // 2, scr.y() + (scr.height() - h) // 2)
-    win.setMinimumSize(min(1180, w), min(680, h))
-    win.show()
-    if len(sys.argv) > 2 and sys.argv[1] == "--screenshots":
-        win.take_screenshots(sys.argv[2])
-    sys.exit(app.exec())
+    screenshots = len(sys.argv) > 2 and sys.argv[1] == "--screenshots"
+    while True:
+        if screenshots:
+            user = {"rol": "admin", "id": 0, "ad": "Yurt Müdürü"}
+        else:
+            login = LoginDialog(db)
+            if login.exec() != QDialog.Accepted:
+                break
+            user = login.user
+        win = MainWindow(db, user)
+        scr = app.primaryScreen().availableGeometry()
+        w, h = min(1440, scr.width() - 40), min(880, scr.height() - 40)
+        win.resize(w, h)
+        win.move(scr.x() + (scr.width() - w) // 2, scr.y() + (scr.height() - h) // 2)
+        win.setMinimumSize(min(1180, w), min(680, h))
+        win.show()
+        if screenshots:
+            win.take_screenshots(sys.argv[2])
+        app.exec()
+        if not win.logged_out:
+            break
+    sys.exit(0)
 
 
 def _chevron(path):

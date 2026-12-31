@@ -38,3 +38,7 @@ Arayüz: Python (PySide6)
    değilse `arayuz/db.py` ve `tools/run_sql.py` içindeki `SERVER` değeri değiştirilmeli.
 2. SSMS'te `sql` klasöründeki dosyalar 01'den 07'ye sırayla çalıştırılır. Ya da `KURULUM.bat` çalıştırılır.
 3. Arayüz için `ARAYUZ.bat` çalıştırılır (veya `pip install -r arayuz/requirements.txt` ve `python arayuz/main.py`).
+4. Giriş ekranında iki seçenek var:
+   - Yönetici: kullanıcı adı `admin`, şifre `admin123`. Bütün sayfalar açılır.
+   - Öğrenci: T.C. kimlik no ve doğum tarihi (örnek: `10234567801`, `12.04.2005`). Öğrenci yalnızca kendi
+     bilgilerini, borçlarını, izinlerini ve giriş-çıkış geçmişini görür, kendi adına izin talebi verebilir.
