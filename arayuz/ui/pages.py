@@ -207,7 +207,7 @@ class DashboardPage(Page):
         row.addWidget(ch, 1)
         lay.addLayout(row)
 
-        self.log = DataTable("Son İşlemler", "Trigger'ların tuttuğu işlem geçmişinden")
+        self.log = DataTable("Son İşlemler")
         self.log.setMinimumHeight(330)
         lay.addWidget(self.log)
 
@@ -381,7 +381,7 @@ class StudentsPage(Page):
             ("bolum", "Bölüm", "entry", ""), ("sinif", "Sınıf (0-6)", "combo", ["1", "2", "3", "4", "5", "6", "0"]),
             ("veli", "Veli Ad Soyad", "entry", ""), ("velitel", "Veli Telefonu", "entry", ""),
             ("yatak", "Yerleştirme", "combo", ["Şimdi yerleştirme", "Otomatik (uygun ilk boş yatak)"]),
-        ], submit, subtitle="Kayıt sp_OgrenciEkle ile yapılır; T.C., telefon ve yaş kuralları veritabanında denetlenir.").exec()
+        ], submit).exec()
 
     def edit(self):
         r = self.table.selected()
@@ -421,7 +421,7 @@ class StudentsPage(Page):
             self.refresh()
 
         FormDialog(self, "Yatağa Yerleştir", [("yatak", "Yatak", "search", beds)], submit,
-                   subtitle=f"{r['Ad Soyad']} için yalnızca kendi cinsiyetine ait bloklardaki boş yataklar listelenir.",
+                   subtitle=r["Ad Soyad"],
                    ok_text="Yerleştir").exec()
 
     def account(self):
@@ -452,8 +452,7 @@ class StudentsPage(Page):
         r = self.table.selected()
         if not self.need(r, "öğrenci"):
             return
-        if ask(self, "Öğrenci silinsin mi?", f"{r['Ad Soyad']} kaydı silinecek. Geçmişi (yerleşim, ödeme) olan "
-                                             "öğrenciler veritabanı tarafından silinmez.", "Sil", danger=True):
+        if ask(self, "Öğrenci silinsin mi?", f"{r['Ad Soyad']} kaydı silinecek.", "Sil", danger=True):
             self.run(lambda: self.db.proc("sp_OgrenciSil", OgrenciID=r["ID"]), "Öğrenci kaydı silindi.")
 
 
@@ -521,12 +520,11 @@ class RoomsPage(Page):
                 raise ValueError("Oda numarası giriniz.")
             self.db.proc("sp_OdaEkle", BlokID=id_of(v["blok"]), OdaNo=v["no"], Kat=int(v["kat"] or 0),
                          OdaTipID=id_of(v["tip"]))
-            self.app.toast(f"Oda {v['no']} eklendi; yatakları trigger ile otomatik oluşturuldu.")
+            self.app.toast(f"Oda {v['no']} eklendi.")
             self.refresh()
 
         FormDialog(self, "Yeni Oda", [("blok", "Blok", "combo", bloks), ("no", "Oda No", "entry", ""),
-                                      ("kat", "Kat", "entry", "1"), ("tip", "Oda Tipi", "combo", tipler)], submit,
-                   subtitle="Oda tipi kapasitesi kadar yatak otomatik oluşturulur.").exec()
+                                      ("kat", "Kat", "entry", "1"), ("tip", "Oda Tipi", "combo", tipler)], submit).exec()
 
     def set_room(self, durum):
         r = self.table.selected()
@@ -717,7 +715,7 @@ class PaymentsPage(Page):
         if not self.need(r, "ödeme (sağ paneldeki listeden)"):
             return
         if ask(self, "Ödeme iptal edilsin mi?", f"{r['Makbuz']} numaralı {money(r['Tutar'])} tutarındaki ödeme "
-                                               "silinecek; tahakkuk durumu trigger ile yeniden hesaplanır.", "İptal Et", True):
+                                               "silinecek.", "İptal Et", True):
             self.run(lambda: self.db.proc("sp_OdemeIptal", OdemeID=r["ID"]), "Ödeme iptal edildi.")
 
     def accrue(self):
@@ -728,8 +726,7 @@ class PaymentsPage(Page):
             self.refresh()
 
         FormDialog(self, "Aylık Tahakkuk Oluştur", [("donem", "Dönem (YYYY-AA)", "entry", dt.date.today().strftime("%Y-%m"))],
-                   submit, subtitle="Yurtta kalan ve o dönem tahakkuku olmayan tüm öğrencilere oda ücreti kadar "
-                                    "borç kaydı açılır (transaction).", ok_text="Oluştur").exec()
+                   submit, ok_text="Oluştur").exec()
 
 
 # 6) İzinler
@@ -777,7 +774,7 @@ class LeavesPage(Page):
             ("ogr", "Öğrenci", "search", self.active_students(placed=True)),
             ("tur", "İzin türü", "combo", ["Hafta Sonu", "Resmi Tatil", "Sağlık", "Ailevi", "Diğer"]),
             ("bas", "Başlangıç", "date", ""), ("bit", "Bitiş", "date", ""), ("adres", "Gidilecek adres", "entry", ""),
-        ], submit, subtitle="Aynı öğrencinin çakışan izin talepleri veritabanı tarafından reddedilir.").exec()
+        ], submit).exec()
 
     def decide(self, onay):
         r = self.table.selected()
@@ -928,7 +925,7 @@ class StaffPage(Page):
 
         def submit(v):
             self.db.execute("UPDATE Personeller SET Maas = ? WHERE PersonelID = ?", (parse_money(v["maas"], "Maaş"), r["ID"]))
-            self.app.toast("Maaş güncellendi; değişiklik trigger ile işlem geçmişine yazıldı.")
+            self.app.toast("Maaş güncellendi.")
             self.refresh()
 
         FormDialog(self, "Maaş Güncelle", [("maas", "Yeni maaş (₺)", "entry", fmt(r["Maaş"]))], submit,
@@ -973,7 +970,7 @@ class LeavePage(Page):
     def build(self):
         row = QHBoxLayout()
         row.setSpacing(16)
-        f = form_card("Ayrılış İşlemi", "Borcu olan öğrencinin ayrılışı trigger tarafından engellenir")
+        f = form_card("Ayrılış İşlemi")
         self.ogr = field(f, "Öğrenci", Combo(searchable=True))
         self.ogr.currentIndexChanged.connect(lambda _: self.on_student())
         self.info = InfoBox(["Konum", "Kalan borç"])
@@ -1110,7 +1107,7 @@ class ReportsPage(Page):
 # 11) İşlem geçmişi
 class LogPage(Page):
     title = "İşlem Geçmişi"
-    subtitle = "Trigger'lar tarafından otomatik tutulan kayıtlar (IslemLoglari)"
+    subtitle = "Sistemde yapılan işlemlerin kaydı"
 
     def build(self):
         fb = self.filterbar()

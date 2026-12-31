@@ -73,7 +73,7 @@ class MyDebtsPage(StudentPage):
     subtitle = "Dönem dönem yurt ücreti ve yapılan ödemeler"
 
     def build(self):
-        self.ozet = DataTable("Hesap Özeti", "sp_OgrenciHesapOzeti")
+        self.ozet = DataTable("Hesap Özeti")
         self.body.addWidget(self.ozet, 1)
         self.odemeler = DataTable("Ödemelerim", "Makbuz numaraları ile")
         self.body.addWidget(self.odemeler, 1)
@@ -115,7 +115,7 @@ class MyLeavesPage(StudentPage):
         FormDialog(self, "Yeni İzin Talebi", [
             ("tur", "İzin türü", "combo", ["Hafta Sonu", "Resmi Tatil", "Sağlık", "Ailevi", "Diğer"]),
             ("bas", "Başlangıç", "date", ""), ("bit", "Bitiş", "date", ""), ("adres", "Gidilecek adres", "entry", ""),
-        ], submit, subtitle="Geçmiş tarihe izin alınamaz. Talep yönetici tarafından onaylanır.").exec()
+        ], submit).exec()
 
 
 # 4) Giriş - çıkış geçmişim
