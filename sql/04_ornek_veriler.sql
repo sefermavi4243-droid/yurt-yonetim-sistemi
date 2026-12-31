@@ -242,6 +242,10 @@ GO
 DELETE FROM Personeller WHERE PersonelID = 10;
 GO
 
+-- Yönetici hesabı (şifre SP içinde özetlenir)
+EXEC sp_YoneticiEkle @KullaniciAdi = N'admin', @AdSoyad = N'Yurt Müdürü', @Sifre = N'admin123';
+GO
+
 PRINT N'04 - Örnek veriler eklendi.';
 SELECT N'Universiteler' AS Tablo, COUNT(*) AS KayitSayisi FROM Universiteler UNION ALL
 SELECT N'Bloklar', COUNT(*) FROM Bloklar UNION ALL
@@ -259,5 +263,6 @@ SELECT N'Odemeler', COUNT(*) FROM Odemeler UNION ALL
 SELECT N'Izinler', COUNT(*) FROM Izinler UNION ALL
 SELECT N'GirisCikislar', COUNT(*) FROM GirisCikislar UNION ALL
 SELECT N'Ayrilislar', COUNT(*) FROM Ayrilislar UNION ALL
-SELECT N'IslemLoglari', COUNT(*) FROM IslemLoglari;
+SELECT N'IslemLoglari', COUNT(*) FROM IslemLoglari UNION ALL
+SELECT N'Yoneticiler', COUNT(*) FROM Yoneticiler;
 GO

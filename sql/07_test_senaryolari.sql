@@ -263,6 +263,22 @@ BEGIN CATCH
 END CATCH
 GO
 
+/* B-15: Yönetici ve öğrenci girişi (doğru bilgiler) */
+PRINT N'--- B-15 Yönetici ve öğrenci girişi';
+BEGIN TRY
+    DECLARE @TC CHAR(11), @Dogum DATE;
+    SELECT @TC = TCKimlikNo, @Dogum = DogumTarihi FROM Ogrenciler WHERE OgrenciID = 1;
+    EXEC sp_YoneticiGiris @KullaniciAdi = N'admin', @Sifre = N'admin123';
+    EXEC sp_OgrenciGiris @TCKimlikNo = @TC, @DogumTarihi = @Dogum;
+    INSERT INTO #TestSonuclari VALUES ('B-15', N'Yönetici (admin) ve öğrenci (T.C. + doğum tarihi) girişi', NULL, NULL,
+        CASE WHEN (SELECT SonGiris FROM Yoneticiler WHERE KullaniciAdi = N'admin') IS NOT NULL THEN N'BAŞARILI' ELSE N'BAŞARISIZ' END,
+        N'İki giriş de kabul edildi');
+END TRY
+BEGIN CATCH
+    INSERT INTO #TestSonuclari VALUES ('B-15', N'Yönetici ve öğrenci girişi', NULL, ERROR_NUMBER(), N'BAŞARISIZ', ERROR_MESSAGE());
+END CATCH
+GO
+
 -- BÖLÜM 2 - HATALI İŞLEM TESTLERİ (ENGELLENMESİ BEKLENİR)
 -- Şablon: işlem denenir; hata alınmazsa BAŞARISIZ, beklenen hata
 -- numarası alınırsa BAŞARILI kaydedilir.
@@ -671,6 +687,45 @@ GO
 DECLARE @No VARCHAR(5) = 'H-32', @Ad NVARCHAR(150) = N'Soyadında rakam olan personel kaydı (CHECK kısıtı)', @Bek INT = 547;
 BEGIN TRY
     EXEC sp_PersonelEkle '30234567812', N'Deneme', N'Personel7', 1, '05303000015', N'personel7@yurt.local', 30000;
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, NULL, N'BAŞARISIZ', N'İşlem engellenmedi');
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK;
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, ERROR_NUMBER(), CASE WHEN ERROR_NUMBER() = @Bek THEN N'BAŞARILI' ELSE N'BAŞARISIZ' END, ERROR_MESSAGE());
+END CATCH
+GO
+
+/* H-33: Yanlış şifre ile yönetici girişi (sp_YoneticiGiris) */
+DECLARE @No VARCHAR(5) = 'H-33', @Ad NVARCHAR(150) = N'Yanlış şifre ile yönetici girişi', @Bek INT = 51205;
+BEGIN TRY
+    EXEC sp_YoneticiGiris @KullaniciAdi = N'admin', @Sifre = N'yanlis';
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, NULL, N'BAŞARISIZ', N'İşlem engellenmedi');
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK;
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, ERROR_NUMBER(), CASE WHEN ERROR_NUMBER() = @Bek THEN N'BAŞARILI' ELSE N'BAŞARISIZ' END, ERROR_MESSAGE());
+END CATCH
+GO
+
+/* H-34: Yanlış doğum tarihi ile öğrenci girişi (sp_OgrenciGiris) */
+DECLARE @No VARCHAR(5) = 'H-34', @Ad NVARCHAR(150) = N'Yanlış doğum tarihi ile öğrenci girişi', @Bek INT = 51210;
+BEGIN TRY
+    DECLARE @TC CHAR(11) = (SELECT TCKimlikNo FROM Ogrenciler WHERE OgrenciID = 1);
+    EXEC sp_OgrenciGiris @TCKimlikNo = @TC, @DogumTarihi = '1990-01-01';
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, NULL, N'BAŞARISIZ', N'İşlem engellenmedi');
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK;
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, ERROR_NUMBER(), CASE WHEN ERROR_NUMBER() = @Bek THEN N'BAŞARILI' ELSE N'BAŞARISIZ' END, ERROR_MESSAGE());
+END CATCH
+GO
+
+/* H-35: Yurttan ayrılmış öğrencinin girişi (sp_OgrenciGiris) */
+DECLARE @No VARCHAR(5) = 'H-35', @Ad NVARCHAR(150) = N'Yurttan ayrılmış öğrencinin sisteme girişi', @Bek INT = 51211;
+BEGIN TRY
+    DECLARE @TC CHAR(11), @Dogum DATE;
+    SELECT @TC = TCKimlikNo, @Dogum = DogumTarihi FROM Ogrenciler WHERE OgrenciID = 10;
+    EXEC sp_OgrenciGiris @TCKimlikNo = @TC, @DogumTarihi = @Dogum;
     INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, NULL, N'BAŞARISIZ', N'İşlem engellenmedi');
 END TRY
 BEGIN CATCH

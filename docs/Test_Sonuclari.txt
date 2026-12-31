@@ -115,6 +115,17 @@ Changed database context to 'YurtYonetimDB'.
    2027-01 | 5000.00 | 0.00   | 5000.00 | 2027-01-10     | Ödenmedi | 0          | 0         
    (5 satır)
 
+--- B-15 Yönetici ve öğrenci girişi
+   YoneticiID | KullaniciAdi | AdSoyad    
+   -----------+--------------+------------
+   1          | admin        | Yurt Müdürü
+   (1 satır)
+
+   OgrenciID | AdSoyad     
+   ----------+-------------
+   1         | Ahmet YILMAZ
+   (1 satır)
+
 =================== TEST SONUÇLARI ===================
    No   | Test                                     | BeklenenHata | AlinanHata | Sonuc    | Mesaj                                   
    -----+------------------------------------------+--------------+------------+----------+-----------------------------------------
@@ -132,6 +143,7 @@ Changed database context to 'YurtYonetimDB'.
    B-12 | Geçmişi olmayan öğrenci kaydının silinme | NULL         | NULL       | BAŞARILI | Öğrenci #42 silindi ve loglandı         
    B-13 | Aylık tahakkuk oluşturma (tekrar çalıştı | NULL         | NULL       | BAŞARILI | 2027-01: ilk çalıştırma 36 kayıt, ikinci
    B-14 | Raporlama prosedürleri (doluluk, borçlu, | NULL         | NULL       | BAŞARILI | Rapor sonuç kümeleri üretildi           
+   B-15 | Yönetici (admin) ve öğrenci (T.C. + doğu | NULL         | NULL       | BAŞARILI | İki giriş de kabul edildi               
    H-01 | Erkek öğrenciyi kız bloğuna yerleştirme  | 50014        | 50014      | BAŞARILI | Öğrencinin cinsiyeti ile bloğun cinsiyet
    H-02 | Dolu yatağa yerleştirme (sp_OgrenciYerle | 51005        | 51005      | BAŞARILI | Seçilen yatak mevcut değil veya boş deği
    H-03 | Dolu yatağa doğrudan kayıt (filtreli UNI | 2601         | 2601       | BAŞARILI | Cannot insert duplicate key row in objec
@@ -164,9 +176,12 @@ Changed database context to 'YurtYonetimDB'.
    H-30 | 40 yaşından büyük öğrenci kaydı (CHECK k | 547          | 547        | BAŞARILI | The INSERT statement conflicted with the
    H-31 | Adında rakam olan öğrenci kaydı (CHECK k | 547          | 547        | BAŞARILI | The INSERT statement conflicted with the
    H-32 | Soyadında rakam olan personel kaydı (CHE | 547          | 547        | BAŞARILI | The INSERT statement conflicted with the
-   (46 satır)
+   H-33 | Yanlış şifre ile yönetici girişi         | 51205        | 51205      | BAŞARILI | Kullanıcı adı veya şifre hatalı.        
+   H-34 | Yanlış doğum tarihi ile öğrenci girişi   | 51210        | 51210      | BAŞARILI | T.C. kimlik numarası veya doğum tarihi h
+   H-35 | Yurttan ayrılmış öğrencinin sisteme giri | 51211        | 51211      | BAŞARILI | Yurttan ayrılmış öğrenci sisteme giriş y
+   (50 satır)
 
    ToplamTest | Basarili | Basarisiz
    -----------+----------+----------
-   46         | 46       | 0        
+   50         | 50       | 0        
    (1 satır)

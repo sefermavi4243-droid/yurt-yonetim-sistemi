@@ -311,6 +311,22 @@ CREATE TABLE IslemLoglari (
 );
 GO
 
+-- 18) YONETICILER : Arayüze yönetici olarak giriş yapan kullanıcılar
+-- Şifre açık yazılmaz; rastgele tuz + şifrenin SHA2_256 özeti saklanır.
+CREATE TABLE Yoneticiler (
+    YoneticiID    INT IDENTITY(1,1) NOT NULL,
+    KullaniciAdi  NVARCHAR(30)      NOT NULL,
+    AdSoyad       NVARCHAR(100)     NOT NULL,
+    Tuz           UNIQUEIDENTIFIER  NOT NULL CONSTRAINT DF_Yoneticiler_Tuz DEFAULT (NEWID()),
+    SifreOzeti    VARBINARY(32)     NOT NULL,
+    Aktif         BIT               NOT NULL CONSTRAINT DF_Yoneticiler_Aktif DEFAULT (1),
+    SonGiris      DATETIME2(0)      NULL,
+    CONSTRAINT PK_Yoneticiler           PRIMARY KEY (YoneticiID),
+    CONSTRAINT UQ_Yoneticiler_Kullanici UNIQUE (KullaniciAdi),
+    CONSTRAINT CK_Yoneticiler_Kullanici CHECK (LEN(KullaniciAdi) >= 3)
+);
+GO
+
 -- GÖRÜNÜMLER (VIEW) : Arayüz ve raporlarda tekrar kullanılan birleşimler
 
 -- Aktif yerleşimler: hangi öğrenci hangi blok/oda/yatakta

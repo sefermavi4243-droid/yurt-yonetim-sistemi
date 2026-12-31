@@ -582,5 +582,70 @@ BEGIN
 END
 GO
 
+-- GİRİŞ (YÖNETİCİ / ÖĞRENCİ)
+
+/* SP24 - sp_YoneticiEkle : Yönetici hesabı açar, şifreyi tuzlayıp özetler */
+CREATE PROCEDURE sp_YoneticiEkle
+    @KullaniciAdi  NVARCHAR(30),
+    @AdSoyad       NVARCHAR(100),
+    @Sifre         NVARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF LEN(ISNULL(@Sifre, N'')) < 6
+        THROW 51200, N'Şifre en az 6 karakter olmalıdır.', 1;
+    IF EXISTS (SELECT 1 FROM Yoneticiler WHERE KullaniciAdi = @KullaniciAdi)
+        THROW 51201, N'Bu kullanıcı adı zaten kullanılıyor.', 1;
+
+    DECLARE @Tuz UNIQUEIDENTIFIER = NEWID();
+    INSERT INTO Yoneticiler (KullaniciAdi, AdSoyad, Tuz, SifreOzeti)
+    VALUES (@KullaniciAdi, @AdSoyad, @Tuz, HASHBYTES('SHA2_256', CONCAT(CAST(@Tuz AS NVARCHAR(36)), @Sifre)));
+END
+GO
+
+/* SP25 - sp_YoneticiGiris : Kullanıcı adı ve şifreyi doğrular */
+CREATE PROCEDURE sp_YoneticiGiris
+    @KullaniciAdi  NVARCHAR(30),
+    @Sifre         NVARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @ID INT;
+
+    SELECT @ID = YoneticiID
+    FROM   Yoneticiler
+    WHERE  KullaniciAdi = @KullaniciAdi AND Aktif = 1
+      AND  SifreOzeti = HASHBYTES('SHA2_256', CONCAT(CAST(Tuz AS NVARCHAR(36)), @Sifre));
+
+    IF @ID IS NULL
+        THROW 51205, N'Kullanıcı adı veya şifre hatalı.', 1;
+
+    UPDATE Yoneticiler SET SonGiris = SYSDATETIME() WHERE YoneticiID = @ID;
+    SELECT YoneticiID, KullaniciAdi, AdSoyad FROM Yoneticiler WHERE YoneticiID = @ID;
+END
+GO
+
+/* SP26 - sp_OgrenciGiris : Öğrenciyi T.C. kimlik no ve doğum tarihi ile doğrular */
+CREATE PROCEDURE sp_OgrenciGiris
+    @TCKimlikNo   VARCHAR(20),
+    @DogumTarihi  DATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @ID INT, @Durum NVARCHAR(10);
+
+    SELECT @ID = OgrenciID, @Durum = Durum
+    FROM   Ogrenciler
+    WHERE  TCKimlikNo = @TCKimlikNo AND DogumTarihi = @DogumTarihi;
+
+    IF @ID IS NULL
+        THROW 51210, N'T.C. kimlik numarası veya doğum tarihi hatalı.', 1;
+    IF @Durum <> N'Aktif'
+        THROW 51211, N'Yurttan ayrılmış öğrenci sisteme giriş yapamaz.', 1;
+
+    SELECT OgrenciID, Ad + N' ' + Soyad AS AdSoyad FROM Ogrenciler WHERE OgrenciID = @ID;
+END
+GO
+
 PRINT N'03 - Stored procedure''ler oluşturuldu.';
 GO
