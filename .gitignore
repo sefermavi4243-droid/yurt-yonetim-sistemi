@@ -7,3 +7,10 @@ tools/rapor_olustur.py
 docs/ataturk_uni_logo.png
 docs/ekran_goruntuleri/
 docs/Proje_Raporu.docx
+
+# Editör ve sistem dosyaları
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*.log
