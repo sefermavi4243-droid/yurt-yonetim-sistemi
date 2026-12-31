@@ -44,3 +44,9 @@ Arayüz: Python (PySide6)
    - Yönetici: kullanıcı adı `admin`, şifre `admin123`. Bütün sayfalar açılır.
    - Öğrenci: T.C. kimlik no ve doğum tarihi (örnek: `10234567801`, `12.04.2005`). Öğrenci yalnızca kendi
      bilgilerini, borçlarını, izinlerini ve giriş-çıkış geçmişini görür, kendi adına izin talebi verebilir.
+
+## Gereksinimler
+- Python 3.10 veya üstü
+- `PySide6>=6.6`, `pyodbc>=5.0` (bkz. `arayuz/requirements.txt`)
+- Microsoft SQL Server 2022 Express
+- ODBC Driver 18 for SQL Server (17 veya eski `SQL Server` sürücüsü de denenir)
