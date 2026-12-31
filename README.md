@@ -21,7 +21,6 @@ Arayüz: Python (PySide6)
 | ![Ücret ve ödemeler](docs/gorseller/odemeler.png) | ![Raporlar](docs/gorseller/raporlar.png) |
 
 ## Dosyalar
-- `docs/Proje_Raporu.pdf`: proje raporu
 - `docs/ER_Diyagrami.png` (ve `.pdf`): ER diyagramı
 - `sql/01_veritabani_ve_tablolar.sql`: veritabanı ve tablo oluşturma
 - `sql/02_triggerlar.sql`: trigger'lar
