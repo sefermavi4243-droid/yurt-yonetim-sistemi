@@ -654,6 +654,31 @@ BEGIN CATCH
 END CATCH
 GO
 
+/* H-31: Adında rakam olan öğrenci (CHECK) */
+DECLARE @No VARCHAR(5) = 'H-31', @Ad NVARCHAR(150) = N'Adında rakam olan öğrenci kaydı (CHECK kısıtı)', @Bek INT = 547;
+BEGIN TRY
+    EXEC sp_OgrenciEkle '30234567811', N'Ali3', N'Rakam', 'E', '2005-01-01', '05303000014', N'ali3.rakam@ogr.local',
+                        1, N'Fizik', 1, N'Veli', '05403000014';
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, NULL, N'BAŞARISIZ', N'İşlem engellenmedi');
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK;
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, ERROR_NUMBER(), CASE WHEN ERROR_NUMBER() = @Bek THEN N'BAŞARILI' ELSE N'BAŞARISIZ' END, ERROR_MESSAGE());
+END CATCH
+GO
+
+/* H-32: Soyadında rakam olan personel (CHECK) */
+DECLARE @No VARCHAR(5) = 'H-32', @Ad NVARCHAR(150) = N'Soyadında rakam olan personel kaydı (CHECK kısıtı)', @Bek INT = 547;
+BEGIN TRY
+    EXEC sp_PersonelEkle '30234567812', N'Deneme', N'Personel7', 1, '05303000015', N'personel7@yurt.local', 30000;
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, NULL, N'BAŞARISIZ', N'İşlem engellenmedi');
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK;
+    INSERT INTO #TestSonuclari VALUES (@No, @Ad, @Bek, ERROR_NUMBER(), CASE WHEN ERROR_NUMBER() = @Bek THEN N'BAŞARILI' ELSE N'BAŞARISIZ' END, ERROR_MESSAGE());
+END CATCH
+GO
+
 -- ÖZET
 PRINT N'=================== TEST SONUÇLARI ===================';
 SELECT No, Test, BeklenenHata, AlinanHata, Sonuc, Mesaj FROM #TestSonuclari ORDER BY No;

@@ -106,6 +106,8 @@ CREATE TABLE Ogrenciler (
     CONSTRAINT UQ_Ogrenciler_TCKimlikNo    UNIQUE (TCKimlikNo),
     CONSTRAINT UQ_Ogrenciler_Eposta        UNIQUE (Eposta),
     CONSTRAINT CK_Ogrenciler_TC            CHECK (TCKimlikNo NOT LIKE '%[^0-9]%' AND LEFT(TCKimlikNo,1) <> '0'),
+    CONSTRAINT CK_Ogrenciler_AdSoyad       CHECK (Ad NOT LIKE N'%[0-9]%' AND Soyad NOT LIKE N'%[0-9]%'),
+    CONSTRAINT CK_Ogrenciler_VeliAdSoyad   CHECK (VeliAdSoyad NOT LIKE N'%[0-9]%'),
     CONSTRAINT CK_Ogrenciler_Cinsiyet      CHECK (Cinsiyet IN ('E','K')),
     CONSTRAINT CK_Ogrenciler_Yas           CHECK (DogumTarihi <= DATEADD(YEAR, -16, CAST(GETDATE() AS DATE))
                                                AND DogumTarihi >= DATEADD(YEAR, -40, KayitTarihi)),
@@ -163,6 +165,7 @@ CREATE TABLE Personeller (
     CONSTRAINT UQ_Personeller_TC       UNIQUE (TCKimlikNo),
     CONSTRAINT UQ_Personeller_Eposta   UNIQUE (Eposta),
     CONSTRAINT CK_Personeller_TC       CHECK (TCKimlikNo NOT LIKE '%[^0-9]%' AND LEFT(TCKimlikNo,1) <> '0'),
+    CONSTRAINT CK_Personeller_AdSoyad  CHECK (Ad NOT LIKE N'%[0-9]%' AND Soyad NOT LIKE N'%[0-9]%'),
     CONSTRAINT CK_Personeller_Telefon  CHECK (Telefon LIKE '05[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'),
     CONSTRAINT CK_Personeller_Eposta   CHECK (Eposta LIKE N'%_@_%._%'),
     CONSTRAINT CK_Personeller_Maas     CHECK (Maas > 0)

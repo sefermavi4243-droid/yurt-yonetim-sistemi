@@ -162,9 +162,11 @@ Changed database context to 'YurtYonetimDB'.
    H-28 | Öğrenci kalan yatağın durumunun elle Boş | 50005        | 50005      | BAŞARILI | Öğrenci kalan bir yatağın durumu Boş/Arı
    H-29 | 12 haneli T.C. kimlik numarası ile öğren | 2628         | 2628       | BAŞARILI | String or binary data would be truncated
    H-30 | 40 yaşından büyük öğrenci kaydı (CHECK k | 547          | 547        | BAŞARILI | The INSERT statement conflicted with the
-   (44 satır)
+   H-31 | Adında rakam olan öğrenci kaydı (CHECK k | 547          | 547        | BAŞARILI | The INSERT statement conflicted with the
+   H-32 | Soyadında rakam olan personel kaydı (CHE | 547          | 547        | BAŞARILI | The INSERT statement conflicted with the
+   (46 satır)
 
    ToplamTest | Basarili | Basarisiz
    -----------+----------+----------
-   44         | 44       | 0        
+   46         | 46       | 0        
    (1 satır)

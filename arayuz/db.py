@@ -33,6 +33,9 @@ class DBError(Exception):
 CONSTRAINT_MESSAGES = {
     "CK_Ogrenciler_TC": "T.C. kimlik numarası 11 haneli olmalı, yalnız rakam içermeli ve 0 ile başlamamalıdır.",
     "CK_Personeller_TC": "T.C. kimlik numarası 11 haneli olmalı, yalnız rakam içermeli ve 0 ile başlamamalıdır.",
+    "CK_Ogrenciler_AdSoyad": "Ad ve soyad rakam içeremez.",
+    "CK_Ogrenciler_VeliAdSoyad": "Veli adı soyadı rakam içeremez.",
+    "CK_Personeller_AdSoyad": "Ad ve soyad rakam içeremez.",
     "CK_Ogrenciler_Telefon": "Telefon numarası 05XXXXXXXXX biçiminde (11 hane) olmalıdır.",
     "CK_Ogrenciler_VeliTelefon": "Veli telefonu 05XXXXXXXXX biçiminde (11 hane) olmalıdır.",
     "CK_Personeller_Telefon": "Telefon numarası 05XXXXXXXXX biçiminde (11 hane) olmalıdır.",
