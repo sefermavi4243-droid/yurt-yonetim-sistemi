@@ -50,3 +50,8 @@ Arayüz: Python (PySide6)
 - `PySide6>=6.6`, `pyodbc>=5.0` (bkz. `arayuz/requirements.txt`)
 - Microsoft SQL Server 2022 Express
 - ODBC Driver 18 for SQL Server (17 veya eski `SQL Server` sürücüsü de denenir)
+
+## Sorun Giderme
+- `Data source name not found` hatası: ODBC Driver 18 for SQL Server kurulu değildir.
+- `Login failed` veya bağlantı zaman aşımı: SQL Server servisinin çalıştığı ve `SERVER` değerinin doğru olduğu kontrol edilmeli.
+- `python` komutu bulunamıyor: Python kurulumunda "Add python.exe to PATH" seçeneği işaretlenmeli.
