@@ -31,6 +31,8 @@ Arayüz: Python (PySide6)
 - `sql/07_test_senaryolari.sql`: test senaryoları
 - `docs/Test_Sonuclari.txt`, `docs/Cikti_05_Sorgular.txt`, `docs/Cikti_06_Transactionlar.txt`: çalıştırma sonuçları
 - `arayuz/`: kullanıcı arayüzü
+- `tools/kurulum.py`: SQL dosyalarını sırayla çalıştırıp çıktı dosyalarını üretir
+- `tools/run_sql.py`: `GO` ile ayrılmış SQL dosyalarını çalıştıran yardımcı modül
 
 ## Çalıştırma
 1. SQL Server Express ve ODBC Driver 18 for SQL Server kurulu olmalı. Sunucu adı `localhost\SQLEXPRESS`
