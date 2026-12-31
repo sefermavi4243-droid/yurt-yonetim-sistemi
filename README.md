@@ -22,6 +22,7 @@ Arayüz: Python (PySide6)
 
 ## Dosyalar
 - `docs/ER_Diyagrami.png` (ve `.pdf`): ER diyagramı
+- `rapor örnek.pdf`: örnek rapor
 - `sql/01_veritabani_ve_tablolar.sql`: veritabanı ve tablo oluşturma
 - `sql/02_triggerlar.sql`: trigger'lar
 - `sql/03_stored_procedureler.sql`: stored procedure'ler
